@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7f4">
+<title>Clear English — Level Check</title>
+<style>
+:root{--bg:#f5f7f4;--card:#fff;--ink:#26332e;--muted:#718078;--line:#e5ebe6;--green:#477b62;--green2:#e8f1eb;--gold:#c28a43;--red:#b85c54;--shadow:0 12px 35px rgba(38,51,46,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #a7c9b4;outline-offset:3px}
+.wrap{width:min(760px,100% - 32px);margin:0 auto;padding:28px 0 48px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px}
+.brand{font-weight:750;letter-spacing:-.03em;font-size:20px}.brand span{color:var(--green)}
+.pill{font-size:12px;color:var(--green);background:var(--green2);padding:6px 11px;border-radius:30px;font-weight:650}
+main{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,42px);box-shadow:var(--shadow)}
+.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-size:11px;color:var(--green);font-weight:750}
+h1{font-size:clamp(29px,6vw,42px);line-height:1.12;letter-spacing:-.045em;margin:12px 0}
+h2{font-size:clamp(23px,4vw,30px);line-height:1.2;letter-spacing:-.03em;margin:10px 0 18px}
+p{color:var(--muted);margin:10px 0 20px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 26px}.meta span{border:1px solid var(--line);padding:7px 11px;border-radius:30px;color:var(--muted);font-size:13px}
+.primary{background:var(--green);color:white;border:0;border-radius:12px;padding:13px 20px;font-weight:700;min-height:48px}
+.primary:disabled{opacity:.4;cursor:not-allowed}.quiet{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:12px;padding:11px 16px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:10px}
+.track{height:7px;background:#edf1ed;border-radius:20px;overflow:hidden;margin-bottom:28px}.fill{height:100%;width:0;background:var(--green);transition:width .25s}
+.question{font-size:19px;font-weight:650;line-height:1.4;margin:0 0 18px;color:var(--ink)}
+.context{background:#f7f9f7;border:1px solid var(--line);border-radius:13px;padding:15px 17px;color:#46554d;margin:0 0 18px}
+.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:13px;padding:14px 15px;color:var(--ink);transition:.15s}
+.option:hover{border-color:#a8c3b0;background:#fbfdfb}.option.selected{border:2px solid var(--green);background:var(--green2);padding:13px 14px}
+.letter{width:25px;height:25px;flex:0 0 25px;border-radius:8px;background:#f0f3f0;display:grid;place-items:center;color:#65736a;font-size:12px;font-weight:750}
+.option.selected .letter{background:var(--green);color:white}
+.note{font-size:13px;color:var(--muted);margin-top:16px}
+.result-score{font-size:54px;font-weight:800;letter-spacing:-.06em;color:var(--green);line-height:1.1;margin:8px 0}
+.level{display:inline-block;background:var(--green2);color:var(--green);font-weight:750;padding:7px 13px;border-radius:30px;margin:4px 0 12px}
+.breakdown{display:grid;gap:12px;margin:24px 0}.skill{display:grid;grid-template-columns:110px 1fr 38px;gap:12px;align-items:center;font-size:14px}.skill .bar{height:8px;background:#edf1ed;border-radius:20px;overflow:hidden}.skill .bar i{display:block;height:100%;background:#83a991;border-radius:20px}
+.review{border-top:1px solid var(--line);padding:15px 0}.review strong{display:block;margin-bottom:5px}.good{color:var(--green)}.bad{color:var(--red)}
+footer{text-align:center;color:#9aa59e;font-size:12px;margin-top:18px}
+@media(max-width:480px){.wrap{width:100%;padding:14px 12px 28px}header{margin:4px 5px 18px}main{border-radius:18px;padding:22px 18px}.actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 20%);padding-top:14px}.skill{grid-template-columns:90px 1fr 32px;gap:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="brand">clear<span>.</span>english</div><div class="pill">LEVEL CHECK</div></header>
+<main id="app" aria-live="polite">
+<div class="eyebrow">A quick English assessment</div>
+<h1>Find your English level.</h1>
+<p>A calm, focused check of your grammar, vocabulary and reading. No pressure — just a useful snapshot of where you are now.</p>
+<div class="meta"><span>12–15 minutes</span><span>18 questions</span><span>A1–C1 range</span></div>
+<p>Choose the best answer for each question. You can change your answer before moving on. Your result appears at the end.</p>
+<button class="primary" id="start">Start the test</button>
+<div class="note">For the most accurate result, work without a dictionary or translator.</div>
+</main>
+<footer>clear.english · Independent practice, not an official certificate</footer>
+</div>
+<script>
+const questions=[
+{skill:"Grammar",level:"A2",q:"My brother usually _____ to school by bus.",o:["go","goes","is going","going"],a:1,why:"With he, she or it in the present simple, the verb usually takes -s: goes."},
+{skill:"Vocabulary",level:"A2",q:"The meeting was _____ because the manager was ill.",o:["put off","taken up","looked after","run out"],a:0,why:"Put off means to postpone something."},
+{skill:"Grammar",level:"A2",q:"We _____ in this house since 2021.",o:["live","lived","have lived","are living"],a:2,why:"Since + a starting point commonly goes with the present perfect for a situation continuing now."},
+{skill:"Reading",level:"A2",q:"Read the note and answer the question.",context:"“Hi Sam, the 6:30 train is cancelled. Take the 6:50 instead. I’ll wait for you outside the station.”",o:["Sam should arrive earlier than planned.","Sam needs to use a different train.","The writer will meet Sam on the train.","The station closes at 6:50."],a:1,why:"The note says the 6:30 train is cancelled and tells Sam to take the 6:50."},
+{skill:"Grammar",level:"B1",q:"If I _____ more time, I would take up another hobby.",o:["have","had","will have","would have"],a:1,why:"The second conditional uses if + past simple, followed by would + infinitive."},
+{skill:"Vocabulary",level:"B1",q:"I couldn't _____ what he was saying because the music was too loud.",o:["make out","bring up","turn down","get over"],a:0,why:"Make out means to hear, see or understand something with difficulty."},
+{skill:"Grammar",level:"B1",q:"The new bridge _____ by the end of next year.",o:["will complete","will have completed","will have been completed","has completed"],a:2,why:"The future perfect passive describes something that will be completed by a future time."},
+{skill:"Reading",level:"B1",q:"What is the main point of this paragraph?",context:"Many people assume that working longer hours leads to better results. However, research into productivity suggests that after a certain point, additional hours can reduce concentration and increase mistakes. Short breaks, on the other hand, may help people maintain the quality of their work.",o:["Long working hours are always necessary.","Breaks can support consistent performance.","Concentration cannot be improved.","Mistakes only happen at work."],a:1,why:"The paragraph argues that breaks can help maintain work quality."},
+{skill:"Grammar",level:"B1",q:"She asked me where _____.",o:["did I live","I lived","do I live","I am living"],a:1,why:"In reported questions, use statement word order: subject before verb."},
+{skill:"Vocabulary",level:"B2",q:"The proposal was rejected because it was not financially _____.",o:["viable","visible","vivid","virtual"],a:0,why:"Financially viable means capable of working successfully in financial terms."},
+{skill:"Grammar",level:"B2",q:"Rarely _____ such a convincing argument.",o:["I have heard","have I heard","I heard","heard I"],a:1,why:"Negative or limiting adverbs at the beginning trigger subject–auxiliary inversion."},
+{skill:"Use of English",level:"B2",q:"Choose the sentence with the closest meaning to: “I regret not accepting the offer.”",o:["I wish I accepted the offer.","I wish I had accepted the offer.","I wish I would accept the offer.","I regret to accept the offer."],a:1,why:"Wish + past perfect expresses regret about a past situation."},
+{skill:"Reading",level:"B2",q:"What can be inferred about the writer’s attitude?",context:"The app promised to make planning effortless. In practice, setting it up took nearly an hour, and its constant reminders soon became another task to manage. The idea was appealing; the execution, less so.",o:["The writer thinks all planning apps are useless.","The writer is mildly disappointed by this app.","The writer found the app difficult to download.","The writer prefers receiving more reminders."],a:1,why:"The writer acknowledges the idea was appealing but criticises how it worked in practice."},
+{skill:"Grammar",level:"B2",q:"Not until the results were published _____ the scale of the problem.",o:["we realised","did we realise","we had realised","had we realise"],a:1,why:"Not until at the beginning requires inversion in the main clause: did we realise."},
+{skill:"Vocabulary",level:"C1",q:"Her explanation was so _____ that even specialists struggled to follow it.",o:["opaque","obvious","outspoken","outdated"],a:0,why:"Opaque can mean difficult to understand or explain."},
+{skill:"Use of English",level:"C1",q:"Choose the best completion: “Much as I _____ your concerns, I cannot agree to the proposal.”",o:["appreciate","am appreciating","will appreciate","have appreciated"],a:0,why:"Much as introduces a concession and is naturally followed here by the present simple."},
+{skill:"Grammar",level:"C1",q:"If it _____ for her quick response, the situation could have been much worse.",o:["wasn't","hadn't been","wouldn't be","hasn't been"],a:1,why:"This is a mixed/third conditional reference to a past condition: if it hadn't been for..." },
+{skill:"Reading",level:"C1",q:"Which statement best captures the writer’s argument?",context:"Technological convenience is often treated as an unquestionable good. Yet every tool that removes friction also shapes which activities we consider worth doing. The issue, then, is not whether convenience is beneficial, but whether we notice what we surrender in exchange for it.",o:["Convenience should be rejected whenever possible.","Technology inevitably makes people less productive.","We should consider the less obvious costs of convenience.","People have always disliked new technology."],a:2,why:"The writer asks readers to notice trade-offs that accompany convenience, rather than rejecting it outright."}
+];
+let index=0,answers=Array(questions.length).fill(null),started=false;
+const app=document.getElementById("app");
+function renderStart(){app.innerHTML=`<div class="eyebrow">A quick English assessment</div><h1>Find your English level.</h1><p>A calm, focused check of your grammar, vocabulary and reading. No pressure — just a useful snapshot of where you are now.</p><div class="meta"><span>12–15 minutes</span><span>18 questions</span><span>A1–C1 range</span></div><p>Choose the best answer for each question. You can change your answer before moving on. Your result appears at the end.</p><button class="primary" id="start">Start the test</button><div class="note">For the most accurate result, work without a dictionary or translator.</div>`;document.getElementById("start").onclick=()=>{started=true;renderQ()}}
+function renderQ(){const q=questions[index],pct=index/questions.length*100;app.innerHTML=`<div class="progress-top"><span>${q.skill} · ${q.level}</span><span>${index+1} / ${questions.length}</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="eyebrow">Question ${index+1}</div><h2 class="question">${q.q}</h2>${q.context?`<div class="context">${q.context}</div>`:""}<div class="options">${q.o.map((v,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${v}</span></button>`).join("")}</div><div class="note">Choose one answer. Your choice is saved automatically.</div><div class="actions"><button class="quiet" id="back" ${index===0?"disabled":""}>Back</button><button class="primary" id="next" ${answers[index]===null?"disabled":""}>${index===questions.length-1?"See my result":"Continue"}</button></div>`;app.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[index]=+b.dataset.i;renderQ()});document.getElementById("back").onclick=()=>{if(index>0){index--;renderQ()}};document.getElementById("next").onclick=()=>{if(index<questions.length-1){index++;renderQ()}else renderResult()}}
+function renderResult(){let score=0,by={Grammar:{s:0,n:0},Vocabulary:{s:0,n:0},Reading:{s:0,n:0},"Use of English":{s:0,n:0}};questions.forEach((q,i)=>{by[q.skill].n++;if(answers[i]===q.a){score++;by[q.skill].s++}});let pct=score/questions.length*100,level=pct<25?"A1–A2":pct<45?"A2–B1":pct<65?"B1":pct<82?"B2":"B2–C1";let msg=pct<45?"Build confidence with core grammar, everyday vocabulary and short texts.":pct<65?"You have a developing intermediate foundation. Focus on accuracy and expanding your range.":pct<82?"You show a solid upper-intermediate profile. Keep working on precision and complex structures.":"You handled many advanced items well. This short test suggests a strong level; confirm it with longer speaking and writing tasks.";app.innerHTML=`<div class="eyebrow">Your result</div><h1>Test complete.</h1><div class="result-score">${score}<span style="font-size:22px;color:var(--muted);font-weight:550"> / ${questions.length}</span></div><div class="level">Estimated range: ${level}</div><p>${msg}</p><div class="breakdown">${Object.entries(by).map(([k,v])=>`<div class="skill"><span>${k}</span><span class="bar"><i style="width:${v.s/v.n*100}%"></i></span><b>${v.s}/${v.n}</b></div>`).join("")}</div><h2>Review your answers</h2>${questions.map((q,i)=>`<div class="review"><strong>${i+1}. ${q.q}</strong><div class="${answers[i]===q.a?"good":"bad"}">${answers[i]===q.a?"Your answer is correct.":"Your answer: "+(answers[i]===null?"Not answered":q.o[answers[i]])+" · Correct: "+q.o[q.a]}</div><div class="note">${q.why}</div></div>`).join("")}<div class="actions"><button class="quiet" id="again">Try again</button><button class="primary" id="print">Save results</button></div><div class="note">This is an informal placement check, not an official CEFR assessment. It does not test speaking or writing.</div>`;document.getElementById("again").onclick=()=>{index=0;answers=Array(questions.length).fill(null);renderStart()};document.getElementById("print").onclick=()=>window.print()}
+renderStart();
+</script>
+</body></html>
