@@ -38,7 +38,76 @@ p{color:var(--muted);margin:10px 0 20px}
 .breakdown{display:grid;gap:12px;margin:24px 0}.skill{display:grid;grid-template-columns:110px 1fr 38px;gap:12px;align-items:center;font-size:14px}.skill .bar{height:8px;background:#edf1ed;border-radius:20px;overflow:hidden}.skill .bar i{display:block;height:100%;background:#83a991;border-radius:20px}
 .review{border-top:1px solid var(--line);padding:15px 0}.review strong{display:block;margin-bottom:5px}.good{color:var(--green)}.bad{color:var(--red)}
 footer{text-align:center;color:#9aa59e;font-size:12px;margin-top:18px}
-@media(max-width:480px){.wrap{width:100%;padding:14px 12px 28px}header{margin:4px 5px 18px}main{border-radius:18px;padding:22px 18px}.actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 20%);padding-top:14px}.skill{grid-template-columns:90px 1fr 32px;gap:8px}}
+/* Welcome screens and visual refresh */
+body {
+  background:
+    radial-gradient(ellipse at 10% 0%, #e4eee6 0%, transparent 45%),
+    var(--bg);
+}
+
+main {
+  transition: box-shadow .25s, transform .25s;
+}
+
+.primary, .quiet, .option {
+  transition: all .2s ease;
+}
+
+.primary:hover {
+  filter: brightness(1.07);
+  transform: translateY(-2px);
+}
+
+.option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(38,51,46,.06);
+}
+
+.track {
+  height: 9px;
+  background: #edf1ed;
+  border-radius: 20px;
+}
+
+.fill {
+  background: linear-gradient(90deg, #477b62, #8db49a);
+  border-radius: 20px;
+}
+
+.welcome-screen {
+  animation: welcomeIn .4s ease both;
+}
+
+.welcome-choice {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  margin: 9px 0;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: white;
+  color: var(--ink);
+  transition: .2s;
+}
+
+.welcome-choice:hover {
+  border-color: #91b49d;
+  background: #f7faf7;
+  transform: translateY(-2px);
+}
+
+.welcome-choice.selected {
+  border: 2px solid var(--green);
+  background: var(--green2);
+  padding: 13px 15px;
+}
+
+@keyframes welcomeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+  @media(max-width:480px){.wrap{width:100%;padding:14px 12px 28px}header{margin:4px 5px 18px}main{border-radius:18px;padding:22px 18px}.actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 20%);padding-top:14px}.skill{grid-template-columns:90px 1fr 32px;gap:8px}}
 </style>
 </head>
 <body>
@@ -49,7 +118,7 @@ footer{text-align:center;color:#9aa59e;font-size:12px;margin-top:18px}
 <h1>Find your English level.</h1>
 <p>A calm, focused check of your grammar, vocabulary and reading. No pressure — just a useful snapshot of where you are now.</p>
 <div class="meta"><span>12–15 minutes</span><span>18 questions</span><span>A1–C1 range</span></div>
-<p>Choose the best answer for each question. You can change your answer before moving onYourur result appears at the end.</p>
+<p>Choose the best answer for each question. You can change your answer before moving on. Your result appears at the end.</p>
 <button class="primary" id="start">Start the test</button>
 <div class="note">For the most accurate result, work without a dictionary or translator.</div>
 </main>
@@ -78,7 +147,90 @@ const questions=[
 ];
 let index=0,answers=Array(questions.length).fill(null),started=false;
 const app=document.getElementById("app");
-function renderStart(){app.innerHTML=`<div class="eyebrow">A quick English assessment</div><h1>Find your English level.</h1><p>A calm, focused check of your grammar, vocabulary and reading. No pressure — just a useful snapshot of where you are now.</p><div class="meta"><span>12–15 minutes</span><span>18 questions</span><span>A1–C1 range</span></div><p>Choose the best answer for each question. You can change your answer before moving on. Your result appears at the end.</p><button class="primary" id="start">Start the test</button><div class="note">For the most accurate result, work without a dictionary or translator.</div>`;document.getElementById("start").onclick=()=>{started=true;renderQ()}}
+  let welcomeStep=1,selfLevel="",testGoal="";
+function renderStart() {
+  welcomeStep = 1;
+  renderWelcome();
+}
+
+function renderWelcome() {
+  const isLevel = welcomeStep === 1;
+
+  const choices = isLevel
+    ? [
+        ["A1–A2", "Beginner"],
+        ["B1", "Intermediate"],
+        ["B2", "Upper-intermediate"],
+        ["C1", "Advanced"],
+        ["Not sure", "I'm not sure yet"]
+      ]
+    : [
+        ["Improve my English", "Improve my English"],
+        ["Prepare for an exam", "Prepare for an exam"],
+        ["Check my level", "Check my current level"],
+        ["Just curious", "Just curious"]
+      ];
+
+  const selected = isLevel ? selfLevel : testGoal;
+
+  app.innerHTML = `
+    <div class="welcome-screen">
+      <div class="eyebrow">A little introduction · 0${welcomeStep} / 02</div>
+      <div class="track" style="margin-top:15px">
+        <div class="fill" style="width:${welcomeStep * 50}%"></div>
+      </div>
+      <h1>${isLevel ? "How would you describe your English?" : "What brings you here today?"}</h1>
+      <p>${isLevel
+        ? "Choose the level you think you currently have. Not sure? That's completely fine."
+        : "Tell us what you want to get out of this test."}</p>
+
+      <div style="margin:25px 0">
+        ${choices.map(([value, label]) => `
+          <button class="welcome-choice ${selected === value ? "selected" : ""}" data-value="${value}">
+            ${label}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="actions">
+        <button class="quiet" id="welcomeBack" ${isLevel ? "disabled" : ""}>Back</button>
+        <button class="primary" id="welcomeNext" ${!selected ? "disabled" : ""}>
+          ${isLevel ? "Continue" : "Start the test"}
+        </button>
+      </div>
+      <div class="note">Your answers here won't affect your final score.</div>
+    </div>
+  `;
+
+  app.querySelectorAll(".welcome-choice").forEach(button => {
+    button.onclick = () => {
+      if (isLevel) selfLevel = button.dataset.value;
+      else testGoal = button.dataset.value;
+      renderWelcome();
+    };
+  });
+
+  document.getElementById("welcomeBack").onclick = () => {
+    if (welcomeStep > 1) {
+      welcomeStep--;
+      renderWelcome();
+    }
+  };
+
+  document.getElementById("welcomeNext").onclick = () => {
+    if (!selected) return;
+
+    if (isLevel) {
+      welcomeStep = 2;
+      renderWelcome();
+    } else {
+      started = true;
+      index = 0;
+      answers = Array(questions.length).fill(null);
+      renderQ();
+    }
+  };
+}
 function renderQ(){const q=questions[index],pct=index/questions.length*100;app.innerHTML=`<div class="progress-top"><span>${q.skill} · ${q.level}</span><span>${index+1} / ${questions.length}</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="eyebrow">Question ${index+1}</div><h2 class="question">${q.q}</h2>${q.context?`<div class="context">${q.context}</div>`:""}<div class="options">${q.o.map((v,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${v}</span></button>`).join("")}</div><div class="note">Choose one answer. Your choice is saved automatically.</div><div class="actions"><button class="quiet" id="back" ${index===0?"disabled":""}>Back</button><button class="primary" id="next" ${answers[index]===null?"disabled":""}>${index===questions.length-1?"See my result":"Continue"}</button></div>`;app.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[index]=+b.dataset.i;renderQ()});document.getElementById("back").onclick=()=>{if(index>0){index--;renderQ()}};document.getElementById("next").onclick=()=>{if(index<questions.length-1){index++;renderQ()}else renderResult()}}
 function renderResult(){let score=0,by={Grammar:{s:0,n:0},Vocabulary:{s:0,n:0},Reading:{s:0,n:0},"Use of English":{s:0,n:0}};questions.forEach((q,i)=>{by[q.skill].n++;if(answers[i]===q.a){score++;by[q.skill].s++}});let pct=score/questions.length*100,level=pct<25?"A1–A2":pct<45?"A2–B1":pct<65?"B1":pct<82?"B2":"B2–C1";let msg=pct<45?"Build confidence with core grammar, everyday vocabulary and short texts.":pct<65?"You have a developing intermediate foundation. Focus on accuracy and expanding your range.":pct<82?"You show a solid upper-intermediate profile. Keep working on precision and complex structures.":"You handled many advanced items well. This short test suggests a strong level; confirm it with longer speaking and writing tasks.";app.innerHTML=`<div class="eyebrow">Your result</div><h1>Test complete.</h1><div class="result-score">${score}<span style="font-size:22px;color:var(--muted);font-weight:550"> / ${questions.length}</span></div><div class="level">Estimated range: ${level}</div><p>${msg}</p><div class="breakdown">${Object.entries(by).map(([k,v])=>`<div class="skill"><span>${k}</span><span class="bar"><i style="width:${v.s/v.n*100}%"></i></span><b>${v.s}/${v.n}</b></div>`).join("")}</div><h2>Review your answers</h2>${questions.map((q,i)=>`<div class="review"><strong>${i+1}. ${q.q}</strong><div class="${answers[i]===q.a?"good":"bad"}">${answers[i]===q.a?"Your answer is correct.":"Your answer: "+(answers[i]===null?"Not answered":q.o[answers[i]])+" · Correct: "+q.o[q.a]}</div><div class="note">${q.why}</div></div>`).join("")}<div class="actions"><button class="quiet" id="again">Try again</button><button class="primary" id="print">Save results</button></div><div class="note">This is an informal placement check, not an official CEFR assessment. It does not test speaking or writing.</div>`;document.getElementById("again").onclick=()=>{index=0;answers=Array(questions.length).fill(null);renderStart()};document.getElementById("print").onclick=()=>window.print()}
 renderStart();
