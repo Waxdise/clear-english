@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="12" fill="#83B99B"/>
+  <text
+    x="24"
+    y="32"
+    font-size="23"
+    font-family="Arial, sans-serif"
+    font-weight="bold"
+    text-anchor="middle"
+    fill="#FFFFFF">CE</text>
+</svg>
