@@ -109,6 +109,153 @@ main {
   to { opacity: 1; transform: translateY(0); }
 }
   @media(max-width:480px){.wrap{width:100%;padding:14px 12px 28px}header{margin:4px 5px 18px}main{border-radius:18px;padding:22px 18px}.actions{position:sticky;bottom:0;background:linear-gradient(transparent,var(--card) 20%);padding-top:14px}.skill{grid-template-columns:90px 1fr 32px;gap:8px}}
+  /* Feedback section */
+.feedback-section {
+  margin-top: 24px;
+  padding: 30px 26px;
+  background: linear-gradient(145deg, #ffffff, #f3f8f4);
+  border: 1px solid #e1ebe3;
+  border-radius: 22px;
+  box-shadow: 0 12px 35px rgba(38,51,46,.045);
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .75s ease, transform .75s ease;
+}
+
+.feedback-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.feedback-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 19px;
+}
+
+.feedback-label {
+  color: var(--green);
+  background: var(--green2);
+  padding: 6px 11px;
+  border-radius: 30px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+
+.feedback-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  background: var(--green2);
+  border-radius: 15px;
+  font-size: 23px;
+}
+
+.feedback-section h2 {
+  margin: 0 0 5px;
+  font-size: clamp(25px, 5vw, 32px);
+  letter-spacing: -.045em;
+}
+
+.feedback-highlight {
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.feedback-description {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 23px;
+  max-width: 480px;
+}
+
+.feedback-features {
+  display: grid;
+  gap: 15px;
+  margin: 22px 0;
+}
+
+.feedback-feature {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.feedback-feature-icon {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--green2);
+  border-radius: 13px;
+  font-size: 19px;
+}
+
+.feedback-feature strong {
+  display: block;
+  font-size: 14px;
+}
+
+.feedback-feature span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.feedback-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 51px;
+  padding: 13px 18px;
+  color: white;
+  background: var(--green);
+  border-radius: 13px;
+  text-decoration: none;
+  font-weight: 750;
+  font-size: 15px;
+  transition: transform .2s, box-shadow .2s, background .2s;
+}
+
+.feedback-button:hover {
+  background: #3d6c55;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px rgba(71,123,98,.2);
+}
+
+.feedback-small {
+  text-align: center;
+  color: #9aa59e;
+  font-size: 11px;
+  margin: 13px 0 0;
+}
+
+@media (max-width: 480px) {
+  .feedback-section {
+    padding: 25px 19px;
+    border-radius: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-section {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .feedback-button {
+    transition: none;
+  }
+}
 </style>
 </head>
 <body>
@@ -251,7 +398,54 @@ function renderWelcome() {
 }
 function renderQ(){const q=questions[index],pct=index/questions.length*100;app.innerHTML=`<div class="progress-top"><span>${q.skill} · ${q.level}</span><span>${index+1} / ${questions.length}</span></div><div class="track"><div class="fill" style="width:${pct}%"></div></div><div class="eyebrow">Question ${index+1}</div><h2 class="question">${q.q}</h2>${q.context?`<div class="context">${q.context}</div>`:""}<div class="options">${q.o.map((v,i)=>`<button class="option ${answers[index]===i?"selected":""}" data-i="${i}"><span class="letter">${String.fromCharCode(65+i)}</span><span>${v}</span></button>`).join("")}</div><div class="note">Choose one answer. Your choice is saved automatically.</div><div class="actions"><button class="quiet" id="back" ${index===0?"disabled":""}>Back</button><button class="primary" id="next" ${answers[index]===null?"disabled":""}>${index===questions.length-1?"See my result":"Continue"}</button></div>`;app.querySelectorAll(".option").forEach(b=>b.onclick=()=>{answers[index]=+b.dataset.i;renderQ()});document.getElementById("back").onclick=()=>{if(index>0){index--;renderQ()}};document.getElementById("next").onclick=()=>{if(index<questions.length-1){index++;renderQ()}else renderResult()}}
 function renderResult(){let score=0,by={Grammar:{s:0,n:0},Vocabulary:{s:0,n:0},Reading:{s:0,n:0},"Use of English":{s:0,n:0}};questions.forEach((q,i)=>{by[q.skill].n++;if(answers[i]===q.a){score++;by[q.skill].s++}});let pct=score/questions.length*100,level=pct<25?"A1–A2":pct<45?"A2–B1":pct<65?"B1":pct<82?"B2":"B2–C1";let msg=pct<45?"Build confidence with core grammar, everyday vocabulary and short texts.":pct<65?"You have a developing intermediate foundation. Focus on accuracy and expanding your range.":pct<82?"You show a solid upper-intermediate profile. Keep working on precision and complex structures.":"You handled many advanced items well. This short test suggests a strong level; confirm it with longer speaking and writing tasks.";app.innerHTML=`<div class="eyebrow">Your result</div><h1>Test complete.</h1><div class="result-score">${score}<span style="font-size:22px;color:var(--muted);font-weight:550"> / ${questions.length}</span></div><div class="level">Estimated range: ${level}</div><p>${msg}</p><div class="breakdown">${Object.entries(by).map(([k,v])=>`<div class="skill"><span>${k}</span><span class="bar"><i style="width:${v.s/v.n*100}%"></i></span><b>${v.s}/${v.n}</b></div>`).join("")}</div><h2>Review your answers</h2>${questions.map((q,i)=>`<div class="review"><strong>${i+1}. ${q.q}</strong><div class="${answers[i]===q.a?"good":"bad"}">${answers[i]===q.a?"Your answer is correct.":"Your answer: "+(answers[i]===null?"Not answered":q.o[answers[i]])+" · Correct: "+q.o[q.a]}</div><div class="note">${q.why}</div></div>`).join("")}<div class="actions"><button class="quiet" id="again">Try again</button><button class="primary" id="print">Save results</button></div><div class="note">This is an informal placement check, not an official CEFR assessment. It does not test speaking or writing.</div>`;document.getElementById("again").onclick=()=>{index=0;answers=Array(questions.length).fill(null);renderStart()};document.getElementById("print").onclick=()=>window.print()}
-renderStart();
+// Feedback section appears after the test result
+const feedbackObserver = new MutationObserver(() => {
+  if (!app.querySelector(".result-score")) return;
+  if (app.querySelector(".feedback-section")) return;
+
+  const feedback = document.createElement("section");
+  feedback.className = "feedback-section";
+
+  feedback.innerHTML = `
+    <div class="feedback-top">
+      <span>💚</span>
+      <span>Help us improve</span>
+    </div>
+
+    <h2>Your feedback matters.</h2>
+
+    <p>
+      Have a minute? Share your honest thoughts
+      about Clear English Test. Your feedback
+      helps us make the experience better.
+    </p>
+
+    <a
+      class="feedback-button"
+      href="https://forms.gle/iQSZ8kch5d33dZ7a9"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Share your feedback →
+    </a>
+
+    <div class="feedback-note">
+      Takes about 1 minute · Thank you for your support!
+    </div>
+  `;
+
+  app.appendChild(feedback);
+
+  requestAnimationFrame(() => {
+    feedback.classList.add("visible");
+  });
+});
+
+feedbackObserver.observe(app, {
+  childList: true,
+  subtree: true
+});
+  renderStart();
 </script>
 
   <script data-goatcounter="https://clearenglishtest.goatcounter.com/count"
