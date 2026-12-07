@@ -434,7 +434,7 @@ const feedbackObserver = new MutationObserver(() => {
     </div>
   `;
 
-  app.appendChild(feedback);
+  app.querySelector(".result-score").insertAdjacentElement("afterend", feedback);
 
   requestAnimationFrame(() => {
     feedback.classList.add("visible");
