@@ -31,6 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
   page.appendChild(view);
 
   let currentRoute = "dashboard";
+     const menuBackdrop = document.createElement("div");
+  menuBackdrop.className = "menu-backdrop";
+  document.body.appendChild(menuBackdrop);
 
   const skills = {
     grammar: {
@@ -409,15 +412,26 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Mobile menu button.
+    // Mobile menu button.
   if (mobileMenuButton && sidebar) {
     mobileMenuButton.addEventListener("click", () => {
       const isOpen = sidebar.classList.toggle("mobile-open");
+
+      menuBackdrop.classList.toggle("active", isOpen);
+      document.body.classList.toggle("menu-open", isOpen);
 
       mobileMenuButton.setAttribute(
         "aria-expanded",
         String(isOpen)
       );
+    });
+
+    menuBackdrop.addEventListener("click", closeMobileMenu);
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeMobileMenu();
+      }
     });
   }
 
@@ -447,12 +461,12 @@ document.addEventListener("DOMContentLoaded", () => {
     renderRoute(route);
   });
 
-  // Mobile sidebar styles.
+    // Mobile sidebar styles.
   const mobileStyles = document.createElement("style");
 
   mobileStyles.textContent = `
     @media (max-width: 700px) {
-      .sidebar.mobile-open {
+      .sidebar {
         display: flex !important;
         position: fixed;
         inset: 0 auto 0 0;
@@ -461,6 +475,43 @@ document.addEventListener("DOMContentLoaded", () => {
         height: 100dvh;
         overflow-y: auto;
         box-shadow: 20px 0 50px rgba(0,0,0,.4);
+
+        transform: translateX(-105%);
+        visibility: hidden;
+
+        transition:
+          transform 350ms cubic-bezier(.22,1,.36,1),
+          visibility 350ms;
+      }
+
+      .sidebar.mobile-open {
+        transform: translateX(0);
+        visibility: visible;
+      }
+
+      .menu-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(0,0,0,.58);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transition:
+          opacity 350ms ease,
+          visibility 350ms;
+      }
+
+      .menu-backdrop.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      body.menu-open {
+        overflow: hidden;
       }
     }
 
