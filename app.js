@@ -277,16 +277,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function closeMobileMenu() {
-    if (!sidebar) return;
+  if (!sidebar) return;
 
-    sidebar.classList.remove("mobile-open");
+  sidebar.classList.remove("mobile-open");
+  menuBackdrop.classList.remove("active");
+  document.body.classList.remove("menu-open");
 
-    if (mobileMenuButton) {
-      mobileMenuButton.setAttribute(
-        "aria-expanded",
-        "false"
-      );
-    }
+  if (mobileMenuButton) {
+    mobileMenuButton.setAttribute("aria-expanded", "false");
+  }
   }
 
   function updateActiveLinks(route) {
