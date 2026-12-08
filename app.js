@@ -477,7 +477,7 @@ document.addEventListener("DOMContentLoaded", () => {
     window.location.hash.slice(1) || "dashboard";
 
   if (initialRoute === "test") {
-    window.location.href = "index.html";
+    window.location.href = "test.html";
   } else {
     renderRoute(initialRoute);
   }
