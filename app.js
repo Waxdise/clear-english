@@ -372,7 +372,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function navigate(route) {
     if (route === "test") {
-      window.location.href = "index.html";
+      window.location.href = "test.html";
       return;
     }
 
