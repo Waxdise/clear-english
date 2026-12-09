@@ -864,3 +864,10 @@ h3 {
 .language-switcher:hover {
   border-color: var(--border-active);
 }
+
+/* MOBILE TAP HIGHLIGHT */
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
