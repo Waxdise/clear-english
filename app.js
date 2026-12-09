@@ -942,34 +942,6 @@ const readingCompleted = new Set(savedReadingProgress);
     `;
   }
 
-    return `
-      <section class="animate-in">
-        <div class="eyebrow">PRACTICE CENTER / READING</div>
-        <h1>Reading.</h1>
-        <p class="subtitle">
-          Improve your reading skills, one text at a time.
-        </p>
-
-        ${renderLevel(
-          "A1",
-          a1Activities,
-          "A1 Beginner",
-          "Three reading activities designed for beginners."
-        )}
-
-        ${renderLevel(
-          "A2",
-          a2Activities,
-          "A2 Elementary",
-          "Six reading activities to develop your English skills."
-        )}
-
-        <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
-          ← Back to Practice
-        </a>
-      </section>
-    `;
-  }
 
   function renderReadingActivity(id) {
     const activity = readingActivities.find(item => item.id === id);
