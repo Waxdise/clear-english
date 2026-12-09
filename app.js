@@ -69,6 +69,13 @@ document.addEventListener("DOMContentLoaded", () => {
            key;
   }
 
+   function applyTranslations(root = document) {
+  root.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    element.textContent = t(key);
+  });
+   }
+
   function setLanguage(language) {
     if (!translations[language]) return;
 
@@ -80,6 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
     );
 
     document.documentElement.lang = language;
+     applyTranslations();
 
     document.querySelectorAll(
       "#languageSwitcher [data-lang]"
