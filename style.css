@@ -826,3 +826,41 @@ h3 {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* 21. LANGUAGE SWITCHER */
+
+.language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  min-height: 42px;
+  padding: 5px;
+
+  border: 1px solid var(--border);
+  border-radius: 13px;
+
+  background: var(--surface);
+  color: var(--text-muted);
+
+  font-size: 12px;
+  font-weight: 750;
+
+  transition: var(--transition);
+}
+
+.language-switcher span {
+  padding: 7px 9px;
+  border-radius: 9px;
+  transition: var(--transition);
+}
+
+.language-switcher span.active {
+  background: var(--green);
+  color: #0b1b10;
+}
+
+.language-switcher:hover {
+  border-color: var(--border-active);
+}
