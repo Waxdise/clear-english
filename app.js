@@ -546,6 +546,12 @@ We look forward to seeing you!`,
     });
 
     event.target.querySelector('button[type="submit"]').disabled = true;
+     setTimeout(() => {
+document.getElementById("reading-result").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}, 100);
   });
 
   function skillView(id) {
