@@ -24,6 +24,93 @@ document.addEventListener("DOMContentLoaded", () => {
     console.error("Morrow English: page container not found.");
     return;
   }
+   // LANGUAGE SYSTEM
+
+  const translations = {
+    en: {
+      home: "Home",
+      learn: "Learn",
+      practice: "Practice",
+      test: "Level test",
+      progress: "Progress",
+      settings: "Settings",
+      workspace: "Workspace",
+      journey: "Your journey",
+      welcome: "Welcome to Morrow.",
+      currentLevel: "Current level",
+      learningStreak: "Learning streak",
+      weeklyGoal: "Weekly goal"
+    },
+
+    ru: {
+      home: "Главная",
+      learn: "Обучение",
+      practice: "Практика",
+      test: "Тест уровня",
+      progress: "Прогресс",
+      settings: "Настройки",
+      workspace: "Рабочее пространство",
+      journey: "Твой путь",
+      welcome: "Добро пожаловать в Morrow.",
+      currentLevel: "Текущий уровень",
+      learningStreak: "Учебная серия",
+      weeklyGoal: "Цель на неделю"
+    }
+  };
+
+  const LANGUAGE_STORAGE_KEY = "morrow_language";
+
+  let currentLanguage =
+    localStorage.getItem(LANGUAGE_STORAGE_KEY) || "en";
+
+  function t(key) {
+    return translations[currentLanguage][key] ||
+           translations.en[key] ||
+           key;
+  }
+
+  function setLanguage(language) {
+    if (!translations[language]) return;
+
+    currentLanguage = language;
+
+    localStorage.setItem(
+      LANGUAGE_STORAGE_KEY,
+      language
+    );
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll(
+      "#languageSwitcher [data-lang]"
+    ).forEach(option => {
+      option.classList.toggle(
+        "active",
+        option.dataset.lang === language
+      );
+    });
+
+    document.dispatchEvent(
+      new CustomEvent("morrow:languagechange", {
+        detail: { language }
+      })
+    );
+  }
+
+  const languageSwitcher =
+    document.getElementById("languageSwitcher");
+
+  if (languageSwitcher) {
+    languageSwitcher.addEventListener("click", event => {
+      const option = event.target.closest("[data-lang]");
+
+      if (option) {
+        setLanguage(option.dataset.lang);
+      }
+    });
+  }
+
+  setLanguage(currentLanguage);
 
   // Keep the original homepage intact.
   const header = page.querySelector(".topbar");
