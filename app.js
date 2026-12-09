@@ -821,20 +821,35 @@ const readingCompleted = new Set(savedReadingProgress);
       activity => activity.level === "A2"
     );
 
-    function renderLevel(level, activities, title, description) {
-      const completed = activities.filter(
+    const levels = [
+      {
+        level: "A1",
+        title: "A1 Beginner",
+        activities: a1Activities
+      },
+      {
+        level: "A2",
+        title: "A2 Elementary",
+        activities: a2Activities
+      }
+    ];
+
+    function renderProgress(level) {
+      const completed = level.activities.filter(
         activity => readingCompleted.has(activity.id)
       ).length;
 
-      const total = activities.length;
-      const percentage = total ? completed / total * 100 : 0;
+      const total = level.activities.length;
+      const percentage = total
+        ? completed / total * 100
+        : 0;
 
       return `
-        <div class="card" style="margin-top:26px;">
-          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
             <div>
-              <div class="eyebrow">YOUR PROGRESS</div>
-              <h3 style="margin-top:6px;">${title}</h3>
+              <div class="eyebrow">LEVEL ${level.level}</div>
+              <h3 style="margin-top:8px;">${level.title}</h3>
             </div>
             <div style="font-size:25px;font-weight:700;">
               ${completed}/${total}
@@ -851,10 +866,14 @@ const readingCompleted = new Set(savedReadingProgress);
               : `Complete all ${total} activities to finish this level.`}
           </p>
         </div>
+      `;
+    }
 
-        <div style="margin-top:30px;">
+    function renderActivities(level, activities, title, description) {
+      return `
+        <div style="margin-top:34px;">
           <div class="eyebrow">LEVEL ${level}</div>
-          <h2>${title === "A1 Beginner" ? "Start with the basics." : "Build your reading skills."}</h2>
+          <h2>${title}</h2>
           <p class="subtitle">${description}</p>
         </div>
 
@@ -884,6 +903,44 @@ const readingCompleted = new Set(savedReadingProgress);
         </div>
       `;
     }
+
+    return `
+      <section class="animate-in">
+        <div class="eyebrow">PRACTICE CENTER / READING</div>
+        <h1>Reading.</h1>
+        <p class="subtitle">
+          Improve your reading skills, one text at a time.
+        </p>
+
+        <div style="margin-top:28px;">
+          <div class="eyebrow">YOUR READING PROGRESS</div>
+          <h2 style="margin-top:8px;">Your development.</h2>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px;">
+            ${levels.map(level => renderProgress(level)).join("")}
+          </div>
+        </div>
+
+        ${renderActivities(
+          "A1",
+          a1Activities,
+          "Start with the basics.",
+          "Three reading activities designed for beginners."
+        )}
+
+        ${renderActivities(
+          "A2",
+          a2Activities,
+          "Build your reading skills.",
+          "Six reading activities to develop your English skills."
+        )}
+
+        <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
+          ← Back to Practice
+        </a>
+      </section>
+    `;
+  }
 
     return `
       <section class="animate-in">
