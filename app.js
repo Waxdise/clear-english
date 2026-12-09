@@ -346,7 +346,13 @@ We look forward to seeing you!`,
     }
   ];
 
-  const readingCompleted = new Set();
+  const READING_STORAGE_KEY = "morrow_reading_completed";
+
+const savedReadingProgress = JSON.parse(
+  localStorage.getItem(READING_STORAGE_KEY) || "[]"
+);
+
+const readingCompleted = new Set(savedReadingProgress);
 
   function readingView() {
     const completed = readingCompleted.size;
@@ -529,6 +535,10 @@ We look forward to seeing you!`,
     }).join("");
 
     readingCompleted.add(activity.id);
+     localStorage.setItem(
+  READING_STORAGE_KEY,
+  JSON.stringify([...readingCompleted])
+);
 
     const percentage = Math.round(
       score / activity.questions.length * 100
