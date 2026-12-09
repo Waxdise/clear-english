@@ -39,7 +39,10 @@ document.addEventListener("DOMContentLoaded", () => {
       welcome: "Welcome to Morrow.",
       currentLevel: "Current level",
       learningStreak: "Learning streak",
-      weeklyGoal: "Weekly goal"
+      weeklyGoal: "Weekly goal",
+welcomeEyebrow: "YOUR ENGLISH JOURNEY",
+welcomeTitle: "Welcome to Morrow.",
+welcomeSubtitle: "A little progress today makes a difference tomorrow."
     },
 
     ru: {
@@ -54,7 +57,10 @@ document.addEventListener("DOMContentLoaded", () => {
       welcome: "Добро пожаловать в Morrow.",
       currentLevel: "Текущий уровень",
       learningStreak: "Учебная серия",
-      weeklyGoal: "Цель на неделю"
+      weeklyGoal: "Цель на неделю",
+       welcomeEyebrow: "ТВОЙ ПУТЬ В АНГЛИЙСКОМ",
+welcomeTitle: "Добро пожаловать в Morrow.",
+welcomeSubtitle: "Небольшой прогресс сегодня меняет завтрашний день."
     }
   };
 
