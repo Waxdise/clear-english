@@ -5,6 +5,14 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   "use strict";
+   // Supabase connection
+  const SUPABASE_URL = "https://nycpomejsnfcljldyndr.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_VVk5lb4CvJJDtN8XCgFoZQ_yUERjKDq";
+
+  const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_PUBLISHABLE_KEY
+  );
 
   const page = document.querySelector(".page-content");
   const sidebar = document.querySelector(".sidebar");
