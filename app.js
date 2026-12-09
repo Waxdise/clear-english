@@ -343,7 +343,465 @@ We look forward to seeing you!`,
           explanation: "The text says there is free Wi-Fi for all customers."
         }
       ]
-    }
+    },
+     
+    {
+      id: "a2-01",
+      level: "A2",
+      title: "A Trip to London",
+      type: "Extended reading",
+      time: "7 min",
+      text: `Last month, Daniel travelled to London with his older sister. They decided to spend three days in the city because Daniel wanted to visit some famous places.
+
+On the first day, they went to the British Museum. Daniel was especially interested in the history section, while his sister enjoyed looking at the old paintings. After lunch, they walked through the city centre and took lots of photographs.
+
+The next morning, they planned to visit the Tower of London. However, it started raining heavily, so they decided to spend some time in a shopping centre instead. In the afternoon, the weather improved and they went for a walk along the River Thames.
+
+Daniel's favourite part of the trip was the final evening. They had dinner in a small Italian restaurant and watched the city lights from a bridge. He hopes to visit London again next summer.`,
+      questions: [
+        {
+          question: "Why did Daniel travel to London?",
+          options: [
+            "To study at a university",
+            "To visit famous places",
+            "To meet his school friends"
+          ],
+          answer: 1,
+          explanation: "Daniel wanted to visit some famous places in London."
+        },
+        {
+          question: "What did Daniel enjoy at the British Museum?",
+          options: [
+            "The history section",
+            "The old paintings",
+            "The gift shop"
+          ],
+          answer: 0,
+          explanation: "Daniel was especially interested in the history section."
+        },
+        {
+          question: "Why did they change their plans on the second morning?",
+          options: [
+            "They missed their train",
+            "The museum was closed",
+            "It started raining heavily"
+          ],
+          answer: 2,
+          explanation: "Heavy rain made them change their plans."
+        },
+        {
+          question: "What did they do after the weather improved?",
+          options: [
+            "They visited a cinema",
+            "They walked along the River Thames",
+            "They returned to the hotel"
+          ],
+          answer: 1,
+          explanation: "They went for a walk along the River Thames."
+        },
+        {
+          question: "What was Daniel's favourite part of the trip?",
+          options: [
+            "The final evening",
+            "The first morning",
+            "Shopping in the city"
+          ],
+          answer: 0,
+          explanation: "The text says his favourite part was the final evening."
+        }
+      ]
+    },
+    {
+      id: "a2-02",
+      level: "A2",
+      title: "The New Job",
+      type: "Practical reading",
+      time: "6 min",
+      text: `PART-TIME JOB AVAILABLE
+
+Green Garden Café is looking for a friendly assistant to join our team.
+
+Working hours:
+Monday to Friday, 4 p.m. – 8 p.m.
+Saturday, 10 a.m. – 4 p.m.
+
+Your responsibilities:
+- Welcome customers.
+- Take orders and serve drinks.
+- Keep tables clean.
+
+Requirements:
+- Good communication skills.
+- Basic English.
+- Previous experience is helpful but not necessary.
+
+We offer:
+- Free lunch during your shift.
+- Friendly colleagues.
+- Training for new employees.
+
+To apply, send your name and a short description of yourself to jobs@greengarden.example before 30 June.
+
+We look forward to hearing from you!`,
+      questions: [
+        {
+          question: "What kind of worker does the café need?",
+          options: [
+            "A chef",
+            "A café assistant",
+            "A delivery driver"
+          ],
+          answer: 1,
+          explanation: "The advertisement says the café needs a friendly assistant."
+        },
+        {
+          question: "When does the assistant work on weekdays?",
+          options: [
+            "From 10 a.m. to 4 p.m.",
+            "From 2 p.m. to 6 p.m.",
+            "From 4 p.m. to 8 p.m."
+          ],
+          answer: 2,
+          explanation: "The weekday working hours are 4 p.m. to 8 p.m."
+        },
+        {
+          question: "Is previous experience necessary?",
+          options: [
+            "No, it is helpful but not necessary",
+            "Yes, at least two years are required",
+            "Only on Saturdays"
+          ],
+          answer: 0,
+          explanation: "The advertisement clearly says experience is helpful but not necessary."
+        },
+        {
+          question: "What does the café provide during a shift?",
+          options: [
+            "Free transport",
+            "Free lunch",
+            "Free English lessons"
+          ],
+          answer: 1,
+          explanation: "Employees receive free lunch during their shift."
+        },
+        {
+          question: "How can someone apply?",
+          options: [
+            "By calling the café",
+            "By visiting the café on Saturday",
+            "By sending an email"
+          ],
+          answer: 2,
+          explanation: "Applicants must send their details by email."
+        }
+      ]
+    },
+    {
+      id: "a2-03",
+      level: "A2",
+      title: "Messages from Friends",
+      type: "Everyday communication",
+      time: "6 min",
+      text: `MESSAGE 1 — Sophie
+
+Hi Alex! Are you free this Saturday? A few of us are going to the new sports centre. I want to try the swimming pool. You can come with us if you like. We're meeting at the main entrance at 11 a.m.
+
+MESSAGE 2 — Alex
+
+Hey Sophie! That sounds great, but I can't come in the morning. I have a piano lesson until 12.30. Could I meet you later? Maybe we could have lunch together after swimming.
+
+MESSAGE 3 — Sophie
+
+Of course! We'll probably finish swimming around 1 p.m. There's a small Italian restaurant near the sports centre. Let's meet there at 1.15. I'll send you the address.
+
+MESSAGE 4 — Alex
+
+Perfect! I'll take the bus because my parents need the car. See you on Saturday!`,
+      questions: [
+        {
+          question: "What does Sophie want to do at the sports centre?",
+          options: [
+            "Play tennis",
+            "Go swimming",
+            "Use the gym"
+          ],
+          answer: 1,
+          explanation: "Sophie says she wants to try the swimming pool."
+        },
+        {
+          question: "Why can't Alex come at 11 a.m.?",
+          options: [
+            "He has a piano lesson",
+            "He is visiting his grandparents",
+            "He has to do his homework"
+          ],
+          answer: 0,
+          explanation: "Alex has a piano lesson until 12.30."
+        },
+        {
+          question: "Where will Sophie and Alex meet?",
+          options: [
+            "At the sports centre entrance",
+            "At the bus station",
+            "At an Italian restaurant"
+          ],
+          answer: 2,
+          explanation: "They agree to meet at the Italian restaurant."
+        },
+        {
+          question: "What time will they meet?",
+          options: [
+            "At 11 a.m.",
+            "At 1.15 p.m.",
+            "At 12.30 p.m."
+          ],
+          answer: 1,
+          explanation: "Sophie suggests meeting at 1.15 p.m."
+        },
+        {
+          question: "How will Alex travel there?",
+          options: [
+            "By bus",
+            "By car",
+            "By bicycle"
+          ],
+          answer: 0,
+          explanation: "Alex says he will take the bus because his parents need the car."
+        }
+      ]
+    },
+    {
+      id: "a2-04",
+      level: "A2",
+      title: "A Weekend Away",
+      type: "Information matching",
+      time: "7 min",
+      text: `A WEEKEND IN BRIGHTON
+
+TRAIN INFORMATION
+
+Saturday:
+London to Brighton
+Departure: 9:20 a.m.
+Arrival: 10:35 a.m.
+
+Sunday:
+Brighton to London
+Departure: 5:15 p.m.
+Arrival: 6:30 p.m.
+
+HOTEL INFORMATION
+
+Seaview Hotel
+Check-in: From 2 p.m.
+Check-out: Before 11 a.m.
+Breakfast: 7:30 a.m. – 10 a.m.
+Free Wi-Fi in all rooms.
+
+THINGS TO DO
+
+Brighton Beach:
+Open all day. Free entry.
+
+City Museum:
+Open Tuesday to Sunday, 10 a.m. – 5 p.m.
+Student tickets: £4.
+
+Pier Café:
+Open every day, 9 a.m. – 7 p.m.
+Hot drinks and sandwiches available.
+
+Emma and her brother are planning a weekend trip. They want to arrive before lunchtime, visit the museum on Saturday afternoon and have breakfast at their hotel on Sunday before returning home.`,
+      questions: [
+        {
+          question: "What time does the train arrive in Brighton?",
+          options: [
+            "9:20 a.m.",
+            "10:35 a.m.",
+            "11:00 a.m."
+          ],
+          answer: 1,
+          explanation: "The arrival time is 10:35 a.m."
+        },
+        {
+          question: "When can Emma check into the hotel?",
+          options: [
+            "From 11 a.m.",
+            "From 12 p.m.",
+            "From 2 p.m."
+          ],
+          answer: 2,
+          explanation: "Hotel check-in starts at 2 p.m."
+        },
+        {
+          question: "Can Emma visit the City Museum on Saturday?",
+          options: [
+            "Yes, it is open on Saturday",
+            "No, it is closed at weekends",
+            "Only before 9 a.m."
+          ],
+          answer: 0,
+          explanation: "The museum is open Tuesday to Sunday."
+        },
+        {
+          question: "How much is a student ticket to the museum?",
+          options: [
+            "£2",
+            "£4",
+            "£7"
+          ],
+          answer: 1,
+          explanation: "Student tickets cost £4."
+        },
+        {
+          question: "What time does the return train leave?",
+          options: [
+            "4:15 p.m.",
+            "5:15 p.m.",
+            "6:30 p.m."
+          ],
+          answer: 1,
+          explanation: "The Sunday departure time is 5:15 p.m."
+        }
+      ]
+    },
+    {
+      id: "a2-05",
+      level: "A2",
+      title: "Learning Something New",
+      type: "Reading comprehension",
+      time: "7 min",
+      text: `When Maria was younger, she was interested in photography, but she never had enough time to learn it properly. Last year, she decided to change that.
+
+She joined a photography course at a local community centre. The lessons took place every Wednesday evening. At first, Maria found it difficult to understand the camera settings. She often took pictures that were too dark or out of focus.
+
+Her teacher, Mr Brown, encouraged her to practise outside the classroom. Maria started taking photographs in the park near her home. She also watched online videos and read articles about photography.
+
+After three months, she noticed a big improvement. Her friends liked her pictures, and one of them even asked her to photograph a birthday party.
+
+Maria now wants to learn how to edit photographs. She believes there is always something new to discover.`,
+      questions: [
+        {
+          question: "Why didn't Maria learn photography when she was younger?",
+          options: [
+            "She didn't have enough time",
+            "She didn't like cameras",
+            "There were no courses nearby"
+          ],
+          answer: 0,
+          explanation: "The text says she never had enough time."
+        },
+        {
+          question: "When did Maria's lessons take place?",
+          options: [
+            "Every Monday morning",
+            "Every Wednesday evening",
+            "Every Friday afternoon"
+          ],
+          answer: 1,
+          explanation: "The course took place every Wednesday evening."
+        },
+        {
+          question: "What problem did Maria have at first?",
+          options: [
+            "She couldn't find her camera",
+            "She didn't have a teacher",
+            "Her photographs were often too dark or out of focus"
+          ],
+          answer: 2,
+          explanation: "She struggled with camera settings and picture quality."
+        },
+        {
+          question: "How did Maria practise outside the classroom?",
+          options: [
+            "She took pictures in a nearby park",
+            "She bought a new camera every week",
+            "She travelled to another country"
+          ],
+          answer: 0,
+          explanation: "Maria practised by taking photographs in the park near her home."
+        },
+        {
+          question: "What does Maria want to learn next?",
+          options: [
+            "How to paint landscapes",
+            "How to edit photographs",
+            "How to teach children"
+          ],
+          answer: 1,
+          explanation: "The final paragraph says she wants to learn photo editing."
+        }
+      ]
+    },
+    {
+      id: "a2-06",
+      level: "A2",
+      title: "The Community Project",
+      type: "Inference and details",
+      time: "8 min",
+      text: `Last spring, a group of students from Westfield School started a project to improve their local park. They noticed that the park was often full of rubbish, and some of the benches were damaged.
+
+Their teacher, Mrs Green, helped them organise a clean-up day. At first, only twelve students wanted to take part. However, after they put posters around the school, more than thirty students joined the project.
+
+On Saturday morning, the students collected rubbish, painted two old benches and planted flowers near the entrance. Some local residents brought food and drinks for the volunteers.
+
+The project was a success. The park looked cleaner, and more families started visiting it. The students were proud of their work and decided to organise another community event in the autumn.
+
+One student, Jack, said that he had learned an important lesson: even a small group of people can make a positive difference.`,
+      questions: [
+        {
+          question: "Why did the students start the project?",
+          options: [
+            "They wanted to build a new school",
+            "They wanted to improve the local park",
+            "They needed a place to play football"
+          ],
+          answer: 1,
+          explanation: "They noticed problems in the park and wanted to improve it."
+        },
+        {
+          question: "How many students initially wanted to participate?",
+          options: [
+            "Twelve",
+            "Twenty",
+            "More than thirty"
+          ],
+          answer: 0,
+          explanation: "At first, only twelve students wanted to take part."
+        },
+        {
+          question: "What did the students do on Saturday?",
+          options: [
+            "Built a playground",
+            "Organised a sports competition",
+            "Collected rubbish, painted benches and planted flowers"
+          ],
+          answer: 2,
+          explanation: "These were the three activities mentioned in the text."
+        },
+        {
+          question: "How did local residents help?",
+          options: [
+            "They brought food and drinks",
+            "They bought new benches",
+            "They paid the students"
+          ],
+          answer: 0,
+          explanation: "Some residents brought food and drinks for the volunteers."
+        },
+        {
+          question: "What did Jack learn from the project?",
+          options: [
+            "Parks are difficult to look after",
+            "Small groups can make a positive difference",
+            "Students should organise fewer events"
+          ],
+          answer: 1,
+          explanation: "Jack said even a small group can make a positive difference."
+        }
+      ]
+    },
+
   ];
 
   const READING_STORAGE_KEY = "morrow_reading_completed";
@@ -355,52 +813,59 @@ const savedReadingProgress = JSON.parse(
 const readingCompleted = new Set(savedReadingProgress);
 
   function readingView() {
-    const completed = readingCompleted.size;
+    const a1Activities = readingActivities.filter(
+      activity => activity.id.startsWith("a1-")
+    );
 
-    return `
-      <section class="animate-in">
-        <div class="eyebrow">PRACTICE CENTER / READING</div>
-        <h1>Reading.</h1>
-        <p class="subtitle">
-          Improve your reading skills, one text at a time.
-        </p>
+    const a2Activities = readingActivities.filter(
+      activity => activity.level === "A2"
+    );
 
+    function renderLevel(level, activities, title, description) {
+      const completed = activities.filter(
+        activity => readingCompleted.has(activity.id)
+      ).length;
+
+      const total = activities.length;
+      const percentage = total ? completed / total * 100 : 0;
+
+      return `
         <div class="card" style="margin-top:26px;">
           <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
             <div>
               <div class="eyebrow">YOUR PROGRESS</div>
-              <h3 style="margin-top:6px;">A1 Beginner</h3>
+              <h3 style="margin-top:6px;">${title}</h3>
             </div>
             <div style="font-size:25px;font-weight:700;">
-              ${completed}/3
+              ${completed}/${total}
             </div>
           </div>
 
           <div style="height:8px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:16px;">
-            <div style="height:100%;width:${completed / 3 * 100}%;background:var(--accent, #4b8b68);border-radius:20px;transition:width .3s;"></div>
+            <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);border-radius:20px;transition:width .3s;"></div>
           </div>
 
           <p class="card-description" style="margin-top:10px;">
-            Complete all three activities to finish this level.
+            ${completed === total && total > 0
+              ? "Level completed! Excellent work."
+              : `Complete all ${total} activities to finish this level.`}
           </p>
         </div>
 
         <div style="margin-top:30px;">
-          <div class="eyebrow">LEVEL A1</div>
-          <h2>Start with the basics.</h2>
-          <p class="subtitle">
-            Three reading activities designed for beginners.
-          </p>
+          <div class="eyebrow">LEVEL ${level}</div>
+          <h2>${title === "A1 Beginner" ? "Start with the basics." : "Build your reading skills."}</h2>
+          <p class="subtitle">${description}</p>
         </div>
 
         <div style="display:grid;gap:16px;margin-top:20px;">
-          ${readingActivities.map((activity, index) => `
+          ${activities.map((activity, index) => `
             <div class="card">
               <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
                 <span class="eyebrow">ACTIVITY ${String(index + 1).padStart(2, "0")}</span>
                 ${readingCompleted.has(activity.id)
                   ? `<span class="badge">Completed ✓</span>`
-                  : `<span class="badge">A1</span>`}
+                  : `<span class="badge">${level}</span>`}
               </div>
 
               <h3 style="margin-top:12px;">${activity.title}</h3>
@@ -417,6 +882,30 @@ const readingCompleted = new Set(savedReadingProgress);
             </div>
           `).join("")}
         </div>
+      `;
+    }
+
+    return `
+      <section class="animate-in">
+        <div class="eyebrow">PRACTICE CENTER / READING</div>
+        <h1>Reading.</h1>
+        <p class="subtitle">
+          Improve your reading skills, one text at a time.
+        </p>
+
+        ${renderLevel(
+          "A1",
+          a1Activities,
+          "A1 Beginner",
+          "Three reading activities designed for beginners."
+        )}
+
+        ${renderLevel(
+          "A2",
+          a2Activities,
+          "A2 Elementary",
+          "Six reading activities to develop your English skills."
+        )}
 
         <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
           ← Back to Practice
@@ -435,7 +924,7 @@ const readingCompleted = new Set(savedReadingProgress);
 
     view.innerHTML = `
       <section class="animate-in">
-        <div class="eyebrow">READING / A1 / ACTIVITY</div>
+        <div class="eyebrow">READING / ${activity.level || "A1"} / ACTIVITY</div>
         <h1>${activity.title}.</h1>
         <p class="subtitle">
           Read the text carefully and answer all the questions.
