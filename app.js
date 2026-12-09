@@ -225,7 +225,334 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
   }
 
+  const readingActivities = [
+    {
+      id: "a1-01",
+      title: "A Day at School",
+      type: "Reading comprehension",
+      time: "5 min",
+      text: `My name is Emma. I am eleven years old and I live in London. I go to school from Monday to Friday. My favourite subject is English because I like learning new words. At lunchtime, I usually eat a sandwich with my friends. After school, I go home and do my homework. In the evening, I sometimes watch TV or read a book.`,
+      questions: [
+        {
+          question: "How old is Emma?",
+          options: ["Ten", "Eleven", "Twelve"],
+          answer: 1,
+          explanation: "The text says: 'I am eleven years old.'"
+        },
+        {
+          question: "What is Emma's favourite subject?",
+          options: ["Maths", "Science", "English"],
+          answer: 2,
+          explanation: "Emma says that her favourite subject is English."
+        },
+        {
+          question: "What does Emma usually eat at lunchtime?",
+          options: ["A sandwich", "A pizza", "A salad"],
+          answer: 0,
+          explanation: "The text says she usually eats a sandwich with her friends."
+        },
+        {
+          question: "What does Emma do after school?",
+          options: ["She plays tennis.", "She goes home and does homework.", "She visits her grandmother."],
+          answer: 1,
+          explanation: "After school, Emma goes home and does her homework."
+        }
+      ]
+    },
+    {
+      id: "a1-02",
+      title: "A Weekend in the Park",
+      type: "Everyday reading",
+      time: "5 min",
+      text: `Last Saturday, Tom went to the park with his family. The weather was sunny and warm. His little sister played on the swings while Tom rode his bike. Their parents sat on a bench and talked. At midday, the family had lunch under a big tree. They ate sandwiches, apples and chocolate cake. Tom was tired when he got home, but he had a wonderful day.`,
+      questions: [
+        {
+          question: "When did Tom go to the park?",
+          options: ["Last Friday", "Last Saturday", "Last Sunday"],
+          answer: 1,
+          explanation: "The first sentence says: 'Last Saturday'."
+        },
+        {
+          question: "What did Tom do in the park?",
+          options: ["He rode his bike.", "He played football.", "He read a book."],
+          answer: 0,
+          explanation: "The text says that Tom rode his bike."
+        },
+        {
+          question: "Where did the family have lunch?",
+          options: ["At a restaurant", "On a bench", "Under a big tree"],
+          answer: 2,
+          explanation: "They had lunch under a big tree."
+        },
+        {
+          question: "How did Tom feel when he got home?",
+          options: ["Angry", "Tired", "Bored"],
+          answer: 1,
+          explanation: "The last sentence tells us that Tom was tired."
+        }
+      ]
+    },
+    {
+      id: "a1-03",
+      title: "The New Café",
+      type: "Practical reading",
+      time: "6 min",
+      text: `Welcome to Green Café!
+
+We are open every day from 8:00 a.m. to 6:00 p.m.
+
+Enjoy fresh sandwiches, hot coffee, tea and homemade cakes.
+
+Special offer:
+Buy two sandwiches and get a free drink!
+
+Our café is next to the town library. There is free Wi-Fi for all customers.
+
+We look forward to seeing you!`,
+      questions: [
+        {
+          question: "When does Green Café open?",
+          options: ["At 7:00 a.m.", "At 8:00 a.m.", "At 9:00 a.m."],
+          answer: 1,
+          explanation: "The opening time is 8:00 a.m."
+        },
+        {
+          question: "What can customers get for free?",
+          options: ["A cake", "A sandwich", "A drink"],
+          answer: 2,
+          explanation: "The special offer includes a free drink when you buy two sandwiches."
+        },
+        {
+          question: "Where is the café?",
+          options: ["Next to the town library", "Near the train station", "Inside a shopping centre"],
+          answer: 0,
+          explanation: "The advertisement says the café is next to the town library."
+        },
+        {
+          question: "What does the café offer to customers?",
+          options: ["Free parking", "Free Wi-Fi", "Free breakfast"],
+          answer: 1,
+          explanation: "The text says there is free Wi-Fi for all customers."
+        }
+      ]
+    }
+  ];
+
+  const readingCompleted = new Set();
+
+  function readingView() {
+    const completed = readingCompleted.size;
+
+    return `
+      <section class="animate-in">
+        <div class="eyebrow">PRACTICE CENTER / READING</div>
+        <h1>Reading.</h1>
+        <p class="subtitle">
+          Improve your reading skills, one text at a time.
+        </p>
+
+        <div class="card" style="margin-top:26px;">
+          <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;">
+            <div>
+              <div class="eyebrow">YOUR PROGRESS</div>
+              <h3 style="margin-top:6px;">A1 Beginner</h3>
+            </div>
+            <div style="font-size:25px;font-weight:700;">
+              ${completed}/3
+            </div>
+          </div>
+
+          <div style="height:8px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:16px;">
+            <div style="height:100%;width:${completed / 3 * 100}%;background:var(--accent, #4b8b68);border-radius:20px;transition:width .3s;"></div>
+          </div>
+
+          <p class="card-description" style="margin-top:10px;">
+            Complete all three activities to finish this level.
+          </p>
+        </div>
+
+        <div style="margin-top:30px;">
+          <div class="eyebrow">LEVEL A1</div>
+          <h2>Start with the basics.</h2>
+          <p class="subtitle">
+            Three reading activities designed for beginners.
+          </p>
+        </div>
+
+        <div style="display:grid;gap:16px;margin-top:20px;">
+          ${readingActivities.map((activity, index) => `
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+                <span class="eyebrow">ACTIVITY ${String(index + 1).padStart(2, "0")}</span>
+                ${readingCompleted.has(activity.id)
+                  ? `<span class="badge">Completed ✓</span>`
+                  : `<span class="badge">A1</span>`}
+              </div>
+
+              <h3 style="margin-top:12px;">${activity.title}</h3>
+              <p class="card-description">${activity.type}</p>
+
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px;">
+                <span class="card-description">${activity.questions.length} questions · ${activity.time}</span>
+                <button class="btn btn-primary"
+                        type="button"
+                        data-reading-start="${activity.id}">
+                  ${readingCompleted.has(activity.id) ? "Try again →" : "Start activity →"}
+                </button>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+
+        <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
+          ← Back to Practice
+        </a>
+      </section>
+    `;
+  }
+
+  function renderReadingActivity(id) {
+    const activity = readingActivities.find(item => item.id === id);
+
+    if (!activity) {
+      view.innerHTML = readingView();
+      return;
+    }
+
+    view.innerHTML = `
+      <section class="animate-in">
+        <div class="eyebrow">READING / A1 / ACTIVITY</div>
+        <h1>${activity.title}.</h1>
+        <p class="subtitle">
+          Read the text carefully and answer all the questions.
+        </p>
+
+        <div class="card" style="margin-top:24px;">
+          <div class="eyebrow">READ THE TEXT</div>
+          <div style="font-size:16px;line-height:1.9;margin-top:14px;white-space:pre-line;">
+            ${activity.text}
+          </div>
+        </div>
+
+        <form id="reading-quiz" data-reading-id="${activity.id}">
+          <div style="margin-top:28px;">
+            <div class="eyebrow">COMPREHENSION</div>
+            <h2>Check your understanding.</h2>
+          </div>
+
+          ${activity.questions.map((question, index) => `
+            <div class="card" style="margin-top:16px;">
+              <div class="eyebrow">QUESTION ${index + 1} OF ${activity.questions.length}</div>
+              <h3 style="margin-top:10px;">${question.question}</h3>
+
+              <div style="display:grid;gap:10px;margin-top:18px;">
+                ${question.options.map((option, optionIndex) => `
+                  <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border-color, #ddd);border-radius:12px;cursor:pointer;">
+                    <input type="radio"
+                           name="question-${index}"
+                           value="${optionIndex}"
+                           required>
+                    <span>${option}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+          `).join("")}
+
+          <button type="submit" class="btn btn-primary"
+                  style="margin-top:24px;width:100%;">
+            Check my answers →
+          </button>
+        </form>
+
+        <div id="reading-result" style="margin-top:20px;"></div>
+
+        <button class="btn btn-secondary"
+                type="button"
+                data-reading-back
+                style="margin-top:16px;">
+          ← Back to Reading
+        </button>
+      </section>
+    `;
+  }
+
+  // Reading activity navigation and answer checking.
+  view.addEventListener("click", event => {
+    const startButton = event.target.closest("[data-reading-start]");
+    const backButton = event.target.closest("[data-reading-back]");
+
+    if (startButton) {
+      renderReadingActivity(startButton.dataset.readingStart);
+    }
+
+    if (backButton) {
+      view.innerHTML = readingView();
+    }
+  });
+
+  view.addEventListener("submit", event => {
+    if (event.target.id !== "reading-quiz") return;
+
+    event.preventDefault();
+
+    const activity = readingActivities.find(
+      item => item.id === event.target.dataset.readingId
+    );
+
+    if (!activity) return;
+
+    const formData = new FormData(event.target);
+    let score = 0;
+
+    const feedback = activity.questions.map((question, index) => {
+      const selected = Number(formData.get(`question-${index}`));
+      const correct = selected === question.answer;
+
+      if (correct) score++;
+
+      return `
+        <div style="padding:14px;border:1px solid var(--border-color, #ddd);border-radius:12px;margin-top:12px;">
+          <strong>${index + 1}. ${correct ? "Correct ✓" : "Not quite ✕"}</strong>
+          <p style="margin-top:8px;">Correct answer: <strong>${question.options[question.answer]}</strong></p>
+          <p class="card-description" style="margin-top:6px;">${question.explanation}</p>
+        </div>
+      `;
+    }).join("");
+
+    readingCompleted.add(activity.id);
+
+    const percentage = Math.round(
+      score / activity.questions.length * 100
+    );
+
+    document.getElementById("reading-result").innerHTML = `
+      <div class="card">
+        <div class="eyebrow">YOUR RESULTS</div>
+        <h2 style="margin-top:8px;">${score} / ${activity.questions.length}</h2>
+        <p class="subtitle">${percentage}% correct</p>
+
+        <div style="height:8px;background:var(--border-color, #ddd);border-radius:20px;overflow:hidden;margin-top:16px;">
+          <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);"></div>
+        </div>
+
+        <h3 style="margin-top:24px;">Answer explanations</h3>
+        ${feedback}
+      </div>
+    `;
+
+    event.target.querySelectorAll("input").forEach(input => {
+      input.disabled = true;
+    });
+
+    event.target.querySelector('button[type="submit"]').disabled = true;
+  });
+
   function skillView(id) {
+    if (id === "reading") {
+      return readingView();
+    }
+
     const skill = skills[id];
 
     if (!skill) {
