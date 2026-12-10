@@ -1323,7 +1323,7 @@ document.getElementById("reading-result").scrollIntoView({
           target="_blank"
           rel="noopener noreferrer"
           class="btn btn-primary"
-          style="display:inline-block;margin-top:20px;"
+          style="display:inline-flex;align-items:center;justify-content:center;margin-top:20px;white-space:nowrap;"
         >
           ♫ Open audio on ELLLO →
         </a>
