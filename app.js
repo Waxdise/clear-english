@@ -1286,10 +1286,136 @@ document.getElementById("reading-result").scrollIntoView({
   const listeningCompleted = new Set(savedListeningProgress);
 
   let activeListeningActivityId = null;
+   function listeningView() {
+  const activity = listeningActivities[0];
+
+  if (!activity) {
+    return notFoundView();
+  }
+
+  return `
+    <section class="animate-in">
+
+      <div class="eyebrow">PRACTICE CENTER / LISTENING</div>
+
+      <h1>Listening.</h1>
+
+      <p class="subtitle">
+        Improve your listening skills, one audio at a time.
+      </p>
+
+      <div class="card" style="margin-top:24px;">
+
+        <div class="eyebrow">
+          ${activity.level} BEGINNER
+        </div>
+
+        <h2 style="margin-top:10px;">
+          ${activity.title}
+        </h2>
+
+        <p class="card-description" style="margin-top:8px;">
+          Listen to the conversation and answer the questions below.
+        </p>
+
+        <a
+          href="${activity.sourceUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          style="display:inline-block;margin-top:20px;"
+        >
+          ♫ Open audio on ELLLO →
+        </a>
+
+        <p class="card-description" style="margin-top:12px;font-size:12px;">
+          Audio source: ELLLO — Meet the Teachers.
+        </p>
+
+      </div>
+
+      <form
+        id="listening-quiz"
+        data-listening-id="${activity.id}"
+      >
+
+        <div style="margin-top:28px;">
+          <div class="eyebrow">COMPREHENSION</div>
+          <h2>Check your understanding.</h2>
+          <p class="subtitle">
+            Choose the correct answer.
+          </p>
+        </div>
+
+        ${activity.questions.map((question, index) => `
+          <div class="card" style="margin-top:16px;">
+
+            <div class="eyebrow">
+              QUESTION ${index + 1} OF ${activity.questions.length}
+            </div>
+
+            <h3 style="margin-top:10px;">
+              ${question.question}
+            </h3>
+
+            <div style="display:grid;gap:10px;margin-top:18px;">
+
+              ${question.options.map((option, optionIndex) => `
+                <label style="
+                  display:flex;
+                  align-items:center;
+                  gap:12px;
+                  padding:12px;
+                  border:1px solid var(--border-color, #ddd);
+                  border-radius:12px;
+                  cursor:pointer;
+                ">
+                  <input
+                    type="radio"
+                    name="question-${index}"
+                    value="${optionIndex}"
+                    required
+                  >
+                  <span>${option}</span>
+                </label>
+              `).join("")}
+
+            </div>
+
+          </div>
+        `).join("")}
+
+        <button
+          type="submit"
+          class="btn btn-primary"
+          style="margin-top:24px;width:100%;"
+        >
+          Check my answers →
+        </button>
+
+      </form>
+
+      <div id="listening-result" style="margin-top:20px;"></div>
+
+      <a
+        href="#practice"
+        class="btn btn-secondary"
+        style="margin-top:16px;"
+      >
+        ← Back to Practice
+      </a>
+
+    </section>
+  `;
+   }
    function skillView(id) {
     if (id === "reading") {
       return readingView();
     }
+      
+      if (id === "listening") {
+    return listeningView();
+      }
 
     const skill = skills[id];
 
