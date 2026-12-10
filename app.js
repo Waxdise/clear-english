@@ -1408,6 +1408,112 @@ document.getElementById("reading-result").scrollIntoView({
     </section>
   `;
    }
+
+     // Listening activity answer checking.
+  view.addEventListener("submit", event => {
+    if (event.target.id !== "listening-quiz") return;
+
+    event.preventDefault();
+
+    const activity = listeningActivities.find(
+      item => item.id === event.target.dataset.listeningId
+    );
+
+    if (!activity) return;
+
+    const formData = new FormData(event.target);
+    let score = 0;
+
+    const feedback = activity.questions.map((question, index) => {
+      const selected = Number(
+        formData.get(`question-${index}`)
+      );
+
+      const correct = selected === question.answer;
+
+      if (correct) score++;
+
+      return `
+        <div style="
+          padding:14px;
+          border:1px solid var(--border-color, #ddd);
+          border-radius:12px;
+          margin-top:12px;
+        ">
+          <strong>
+            ${index + 1}. ${correct ? "Correct ✓" : "Not quite ✕"}
+          </strong>
+
+          <p style="margin-top:8px;">
+            Correct answer:
+            <strong>${question.options[question.answer]}</strong>
+          </p>
+
+          <p class="card-description" style="margin-top:6px;">
+            ${question.explanation}
+          </p>
+        </div>
+      `;
+    }).join("");
+
+    listeningCompleted.add(activity.id);
+
+    localStorage.setItem(
+      LISTENING_STORAGE_KEY,
+      JSON.stringify([...listeningCompleted])
+    );
+
+    const percentage = Math.round(
+      score / activity.questions.length * 100
+    );
+
+    const result = view.querySelector("#listening-result");
+
+    if (!result) return;
+
+    result.innerHTML = `
+      <div class="card">
+        <div class="eyebrow">YOUR RESULTS</div>
+
+        <h2 style="margin-top:8px;">
+          ${score} / ${activity.questions.length}
+        </h2>
+
+        <p class="subtitle">${percentage}% correct</p>
+
+        <div style="
+          height:8px;
+          background:var(--border-color, #ddd);
+          border-radius:20px;
+          overflow:hidden;
+          margin-top:16px;
+        ">
+          <div style="
+            height:100%;
+            width:${percentage}%;
+            background:var(--accent, #4b8b68);
+          "></div>
+        </div>
+
+        <h3 style="margin-top:24px;">Answer explanations</h3>
+
+        ${feedback}
+      </div>
+    `;
+
+    event.target.querySelectorAll("input").forEach(input => {
+      input.disabled = true;
+    });
+
+    event.target.querySelector('button[type="submit"]').disabled = true;
+
+    setTimeout(() => {
+      result.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 100);
+  });
    function skillView(id) {
     if (id === "reading") {
       return readingView();
