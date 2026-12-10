@@ -1213,7 +1213,80 @@ document.getElementById("reading-result").scrollIntoView({
 }, 100);
   });
 
-  function skillView(id) {
+    // LISTENING ACTIVITIES
+
+  const listeningActivities = [
+    {
+      id: "a1-meet-teachers",
+      level: "A1",
+      title: "Meet the Teachers",
+      sourceUrl: "https://www.elllo.org/english/grammar/A1-01-Be-Verbs-Aimee-Todd-Introductions.htm",
+
+      questions: [
+        {
+          question: "Where is Todd from?",
+          options: [
+            "San Francisco",
+            "Glasgow",
+            "Los Angeles"
+          ],
+          answer: 0,
+          explanation: "Todd says he is from San Francisco."
+        },
+        {
+          question: "What does Todd do?",
+          options: [
+            "He is a doctor.",
+            "He is an English teacher.",
+            "He is a shop manager."
+          ],
+          answer: 1,
+          explanation: "Todd says that he is an English teacher."
+        },
+        {
+          question: "Where is Aimee from?",
+          options: [
+            "London",
+            "San Francisco",
+            "Glasgow"
+          ],
+          answer: 2,
+          explanation: "Aimee says she is from Glasgow."
+        },
+        {
+          question: "What did Aimee's mother do before retiring?",
+          options: [
+            "She was a nurse.",
+            "She was a manager.",
+            "She was a shop assistant."
+          ],
+          answer: 0,
+          explanation: "Aimee says her mother was a nurse."
+        }
+      ]
+    }
+  ];
+
+  const LISTENING_STORAGE_KEY = "morrow_listening_completed";
+
+  let savedListeningProgress = [];
+
+  try {
+    const saved = JSON.parse(
+      localStorage.getItem(LISTENING_STORAGE_KEY) || "[]"
+    );
+
+    if (Array.isArray(saved)) {
+      savedListeningProgress = saved;
+    }
+  } catch (error) {
+    console.warn("Could not load Listening progress.", error);
+  }
+
+  const listeningCompleted = new Set(savedListeningProgress);
+
+  let activeListeningActivityId = null;
+   function skillView(id) {
     if (id === "reading") {
       return readingView();
     }
