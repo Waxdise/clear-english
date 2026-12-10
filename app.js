@@ -42,7 +42,17 @@ document.addEventListener("DOMContentLoaded", () => {
       weeklyGoal: "Weekly goal",
 welcomeEyebrow: "YOUR ENGLISH JOURNEY",
 welcomeTitle: "Welcome to Morrow.",
-welcomeSubtitle: "A little progress today makes a difference tomorrow."
+welcomeSubtitle: "A little progress today makes a difference tomorrow.",
+       currentLevelLabel: "CURRENT LEVEL",
+notAssessed: "Not assessed yet",
+yourEnglishLevel: "Your English level",
+learningStreakLabel: "LEARNING STREAK",
+streakDays: "0 days",
+startJourney: "Start your journey today",
+weeklyGoalLabel: "WEEKLY GOAL",
+continueLearning: "CONTINUE LEARNING",
+everyDayOpportunity: "Every day is a new opportunity.",
+chooseSkill: "Choose a skill and take your next step.",
     },
 
     ru: {
@@ -60,7 +70,17 @@ welcomeSubtitle: "A little progress today makes a difference tomorrow."
       weeklyGoal: "Цель на неделю",
        welcomeEyebrow: "ТВОЙ ПУТЬ В АНГЛИЙСКОМ",
 welcomeTitle: "Добро пожаловать в Morrow.",
-welcomeSubtitle: "Небольшой прогресс сегодня меняет завтрашний день."
+welcomeSubtitle: "Небольшой прогресс сегодня меняет завтрашний день.",
+       currentLevelLabel: "ТЕКУЩИЙ УРОВЕНЬ",
+notAssessed: "Пока не определён",
+yourEnglishLevel: "Твой уровень английского",
+learningStreakLabel: "СЕРИЯ ЗАНЯТИЙ",
+streakDays: "0 дней",
+startJourney: "Начни свой путь сегодня",
+weeklyGoalLabel: "ЦЕЛЬ НА НЕДЕЛЮ",
+continueLearning: "ПРОДОЛЖАЙ УЧИТЬСЯ",
+everyDayOpportunity: "Каждый день — новая возможность.",
+chooseSkill: "Выбери навык и сделай следующий шаг.",
     }
   };
 
