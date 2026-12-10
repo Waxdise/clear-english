@@ -53,6 +53,7 @@ weeklyGoalLabel: "WEEKLY GOAL",
 continueLearning: "CONTINUE LEARNING",
 everyDayOpportunity: "Every day is a new opportunity.",
 chooseSkill: "Choose a skill and take your next step.",
+       exploreLearning: "Explore learning →",
     },
 
     ru: {
@@ -81,6 +82,7 @@ weeklyGoalLabel: "ЦЕЛЬ НА НЕДЕЛЮ",
 continueLearning: "ПРОДОЛЖАЙ УЧИТЬСЯ",
 everyDayOpportunity: "Каждый день — новая возможность.",
 chooseSkill: "Выбери навык и сделай следующий шаг.",
+       exploreLearning: "Начать обучение →",
     }
   };
 
