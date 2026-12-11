@@ -3472,7 +3472,7 @@ localStorage.setItem(
     }
       
       if (id === "listening") {
-    return listeningView();
+    return listeningViewV2();
       }
 
     const skill = skills[id];
