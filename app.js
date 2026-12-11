@@ -1326,9 +1326,12 @@ const percentage = total ? (completed / total) * 100 : 0;
 
       <div class="card" style="margin-top:24px;">
 
-        <div class="eyebrow">
-          ${activity.level} BEGINNER
-        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+  <span class="eyebrow">${activity.level} BEGINNER</span>
+  ${listeningCompleted.has(activity.id)
+    ? `<span class="badge">Completed ✓</span>`
+    : `<span class="badge">${activity.level}</span>`}
+</div>
 
         <h2 style="margin-top:10px;">
           ${activity.title}
