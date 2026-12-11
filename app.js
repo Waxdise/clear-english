@@ -1283,6 +1283,22 @@ document.getElementById("reading-result").scrollIntoView({
     console.warn("Could not load Listening progress.", error);
   }
 
+   const LISTENING_ANSWERS_STORAGE_KEY = "morrow_listening_answers";
+
+let savedListeningAnswers = {};
+
+try {
+  const savedAnswers = JSON.parse(
+    localStorage.getItem(LISTENING_ANSWERS_STORAGE_KEY) || "{}"
+  );
+
+  if (savedAnswers && typeof savedAnswers === "object" && !Array.isArray(savedAnswers)) {
+    savedListeningAnswers = savedAnswers;
+  }
+} catch (error) {
+  console.warn("Could not load saved Listening answers.", error);
+}
+
   const listeningCompleted = new Set(savedListeningProgress);
 
   let activeListeningActivityId = null;
@@ -1295,6 +1311,9 @@ const percentage = total ? (completed / total) * 100 : 0;
   if (!activity) {
     return notFoundView();
   }
+
+      const savedAnswers = savedListeningAnswers[activity.id] || [];
+const isCompleted = listeningCompleted.has(activity.id);
 
   return `
     <section class="animate-in">
@@ -1446,6 +1465,16 @@ const percentage = total ? (completed / total) * 100 : 0;
 
     const formData = new FormData(event.target);
     let score = 0;
+     const selectedAnswers = activity.questions.map((question, index) =>
+  Number(formData.get(`question-${index}`))
+);
+
+savedListeningAnswers[activity.id] = selectedAnswers;
+
+localStorage.setItem(
+  LISTENING_ANSWERS_STORAGE_KEY,
+  JSON.stringify(savedListeningAnswers)
+);
 
     const feedback = activity.questions.map((question, index) => {
       const selected = Number(
