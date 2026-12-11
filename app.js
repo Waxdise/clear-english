@@ -945,17 +945,42 @@ const readingCompleted = new Set(savedReadingProgress);
     );
 
     const levels = [
-      {
-        level: "A1",
-        title: "A1 Beginner",
-        activities: a1Activities
-      },
-      {
-        level: "A2",
-        title: "A2 Elementary",
-        activities: a2Activities
-      }
-    ];
+  {
+    level: "A1",
+    title: "A1 Beginner",
+    activities: readingActivities.filter(
+      activity => activity.id.startsWith("a1-")
+    )
+  },
+  {
+    level: "A2",
+    title: "A2 Elementary",
+    activities: readingActivities.filter(
+      activity => activity.level === "A2"
+    )
+  },
+  {
+    level: "B1",
+    title: "B1 Intermediate",
+    activities: readingActivities.filter(
+      activity => activity.level === "B1"
+    )
+  },
+  {
+    level: "B2",
+    title: "B2 Upper-Intermediate",
+    activities: readingActivities.filter(
+      activity => activity.level === "B2"
+    )
+  },
+  {
+    level: "C1",
+    title: "C1 Advanced",
+    activities: readingActivities.filter(
+      activity => activity.level === "C1"
+    )
+  }
+];
 
     function renderProgress(level) {
   const completed = level.activities.filter(
