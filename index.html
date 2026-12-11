@@ -374,8 +374,18 @@
 </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="app.js?v=2"></script>
-<script data-goatcounter="https://clearenglishtest.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<script>
+  if (!window.location.pathname.endsWith("/index.html")) {
+    const goatCounter = document.createElement("script");
+    goatCounter.setAttribute(
+      "data-goatcounter",
+      "https://clearenglishtest.goatcounter.com/count"
+    );
+    goatCounter.async = true;
+    goatCounter.src = "https://gc.zgo.at/count.js";
+    document.body.appendChild(goatCounter);
+  }
+</script>
 
 </body>
 </html>
