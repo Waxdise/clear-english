@@ -1402,25 +1402,43 @@ const isCompleted = listeningCompleted.has(activity.id);
 
             <div style="display:grid;gap:10px;margin-top:18px;">
 
-              ${question.options.map((option, optionIndex) => `
-                <label style="
-                  display:flex;
-                  align-items:center;
-                  gap:12px;
-                  padding:12px;
-                  border:1px solid var(--border-color, #ddd);
-                  border-radius:12px;
-                  cursor:pointer;
-                ">
-                  <input
-                    type="radio"
-                    name="question-${index}"
-                    value="${optionIndex}"
-                    required
-                  >
-                  <span>${option}</span>
-                </label>
-              `).join("")}
+              ${question.options.map((option, optionIndex) => {
+  const isSelected = savedAnswers?.[index] === optionIndex;
+  const isCorrect = question.answer === optionIndex;
+
+  let answerStyle = "";
+
+  if (isCompleted && isCorrect) {
+    answerStyle = "border:2px solid #4caf82;background:rgba(76,175,130,0.12);";
+  } else if (isCompleted && isSelected && !isCorrect) {
+    answerStyle = "border:2px solid #e06b6b;background:rgba(224,107,107,0.12);";
+  }
+
+  return `
+    <label style="
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:12px;
+      border:1px solid var(--border-color);
+      border-radius:12px;
+      cursor:pointer;
+      ${answerStyle}
+    ">
+      <input
+        type="radio"
+        name="question-${index}"
+        value="${optionIndex}"
+        ${isSelected ? "checked" : ""}
+        ${isCompleted ? "disabled" : ""}
+        required
+      >
+      <span>${option}</span>
+      ${isCompleted && isCorrect ? '<strong>✓</strong>' : ''}
+      ${isCompleted && isSelected && !isCorrect ? '<strong>✗</strong>' : ''}
+    </label>
+  `;
+}).join("")}
 
             </div>
 
