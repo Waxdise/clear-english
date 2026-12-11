@@ -1288,6 +1288,9 @@ document.getElementById("reading-result").scrollIntoView({
   let activeListeningActivityId = null;
    function listeningView() {
   const activity = listeningActivities[0];
+      const completed = listeningCompleted.size;
+const total = listeningActivities.length;
+const percentage = total ? (completed / total) * 100 : 0;
 
   if (!activity) {
     return notFoundView();
@@ -1303,6 +1306,23 @@ document.getElementById("reading-result").scrollIntoView({
       <p class="subtitle">
         Improve your listening skills, one audio at a time.
       </p>
+      <div class="card" style="margin-top:28px;">
+  <div class="eyebrow">YOUR LISTENING PROGRESS</div>
+  <h2 style="margin-top:8px;">Your development.</h2>
+
+  <div style="display:flex;justify-content:space-between;margin-top:16px;">
+    <span class="card-description">Completed activities</span>
+    <strong>${completed}/${total}</strong>
+  </div>
+
+  <div style="height:8px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:12px;">
+    <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);border-radius:20px;"></div>
+  </div>
+
+  <p class="card-description" style="margin-top:10px;">
+    ${completed === total ? "Activity completed! Excellent work." : "Complete the activity to build your listening progress."}
+  </p>
+</div>
 
       <div class="card" style="margin-top:24px;">
 
