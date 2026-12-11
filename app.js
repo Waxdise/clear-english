@@ -2791,8 +2791,114 @@ document.getElementById("reading-result").scrollIntoView({
 
   listeningActivities.push(...extraListeningActivitiesPart2);
 
+   
+  // ADDITIONAL LISTENING ACTIVITIES — PART 2B
 
-  const LISTENING_STORAGE_KEY = "morrow_listening_completed";
+  const extraListeningActivitiesPart2B = [
+    {
+      id: "b2-simple-passive",
+      level: "B2",
+      title: "Simple Passive",
+      time: "8 min",
+      sourceUrl: "https://elllo.org/class/B2/B2-01-Passive-Simple.html",
+      questions: [
+        {
+          question: "How is the food at the Thai restaurant prepared?",
+          options: [
+            "With organic ingredients",
+            "With imported ingredients",
+            "Without any ingredients"
+          ],
+          answer: 0,
+          explanation: "The woman says all the food is cooked with organic ingredients."
+        },
+        {
+          question: "Why was the basketball game cancelled?",
+          options: [
+            "The players were ill.",
+            "The recreation hall was reserved.",
+            "The weather was bad."
+          ],
+          answer: 1,
+          explanation: "The recreation hall was reserved for another event."
+        },
+        {
+          question: "When will the report be finished?",
+          options: [
+            "The following week",
+            "In a few hours",
+            "Very soon"
+          ],
+          answer: 2,
+          explanation: "The woman says it should be done very soon."
+        },
+        {
+          question: "What does the man suggest doing with the broken chair?",
+          options: [
+            "Buying a new one",
+            "Asking maintenance to fix it",
+            "Taking it outside"
+          ],
+          answer: 1,
+          explanation: "He says he will see if maintenance can fix it."
+        }
+      ]
+    },
+    {
+      id: "b2-get-used-to",
+      level: "B2",
+      title: "Getting Used to New Things",
+      time: "8 min",
+      sourceUrl: "https://elllo.org/class/B2/B2-07-Get-Used-To.html",
+      questions: [
+        {
+          question: "How long is the woman's daily commute?",
+          options: [
+            "One hour each way",
+            "Three hours each way",
+            "Thirty minutes each way"
+          ],
+          answer: 1,
+          explanation: "She says her commute takes three hours each way."
+        },
+        {
+          question: "What is difficult for the woman using her new computer?",
+          options: [
+            "Getting used to the new operating system",
+            "Finding the power button",
+            "Connecting to the internet"
+          ],
+          answer: 0,
+          explanation: "She finds it hard to get used to the new operating system and keyboard shortcuts."
+        },
+        {
+          question: "Where did the woman work overseas?",
+          options: [
+            "Canada",
+            "Japan",
+            "Australia"
+          ],
+          answer: 1,
+          explanation: "She says she worked in Japan for two years."
+        },
+        {
+          question: "What does the conversation suggest about getting used to something?",
+          options: [
+            "It always happens immediately.",
+            "It is impossible after a certain age.",
+            "It can take time, but people can eventually adapt."
+          ],
+          answer: 2,
+          explanation: "The conversations describe people gradually adapting to new situations."
+        }
+      ]
+    }
+  ];
+
+  listeningActivities.push(...extraListeningActivitiesPart2B);
+
+   
+const LISTENING_STORAGE_KEY = "morrow_listening_completed";
 
   let savedListeningProgress = [];
 
