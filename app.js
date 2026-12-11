@@ -1070,7 +1070,11 @@ const readingCompleted = new Set(savedReadingProgress);
   gap:12px;
   margin-top:18px;
 ">
-  ${levels.map(level => renderProgress(level)).join("")}
+  ${levels.map((level, index) => `
+    <div style="${index === 4 ? 'grid-column:1 / -1;' : ''}">
+      ${renderProgress(level)}
+    </div>
+  `).join("")}
 </div>
         </div>
 
