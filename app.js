@@ -2311,6 +2311,27 @@ const readingCompleted = new Set(savedReadingProgress);
           "Six reading activities to develop your English skills."
         )}
 
+        ${renderActivities(
+          "B1",
+          readingActivities.filter(activity => activity.level === "B1"),
+          "Build your confidence.",
+          "Six intermediate reading activities."
+        )}
+
+        ${renderActivities(
+          "B2",
+          readingActivities.filter(activity => activity.level === "B2"),
+          "Develop deeper understanding.",
+          "Six upper-intermediate reading activities."
+        )}
+
+        ${renderActivities(
+          "C1",
+          readingActivities.filter(activity => activity.level === "C1"),
+          "Master advanced reading.",
+          "Six advanced reading activities."
+        )}
+
         <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
           ← Back to Practice
         </a>
