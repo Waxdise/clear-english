@@ -2541,6 +2541,257 @@ document.getElementById("reading-result").scrollIntoView({
     }
   ];
 
+   // ADDITIONAL LISTENING ACTIVITIES — PART 1
+
+  const extraListeningActivitiesPart1 = [
+    {
+      id: "a1-colors",
+      level: "A1",
+      title: "Colors!",
+      time: "5 min",
+      sourceUrl: "https://www.elllo.org/english/grammar/A1-02-Be-Verbs-Meg-Todd-Colors.htm",
+      embedUrl: "https://www.youtube.com/embed/EHdwR5tE9IU",
+      questions: [
+        {
+          question: "Which things does Todd mention as red?",
+          options: [
+            "Tomatoes, strawberries and roses",
+            "Apples, bananas and flowers",
+            "Cars, houses and trees"
+          ],
+          answer: 0,
+          explanation: "Todd mentions tomatoes, strawberries and roses."
+        },
+        {
+          question: "What is Meg's favourite colour?",
+          options: ["Green", "Orange", "Blue"],
+          answer: 1,
+          explanation: "Meg says her favourite colour is orange."
+        },
+        {
+          question: "Which colours does Todd say he loves?",
+          options: [
+            "Red, yellow and orange",
+            "Black, white and pink",
+            "Green, blue and purple"
+          ],
+          answer: 2,
+          explanation: "Todd says he loves green, blue and purple."
+        },
+        {
+          question: "What colour does Todd say the grass is?",
+          options: ["Green", "Yellow", "Brown"],
+          answer: 0,
+          explanation: "Todd and Meg agree that grass is green."
+        }
+      ]
+    },
+
+    {
+      id: "a2-saving-money",
+      level: "A2",
+      title: "Saving Money",
+      time: "6 min",
+      sourceUrl: "https://elllo.org/english/grammar/A2-01-Present-Simple-Abidemi-Saving-Money.htm",
+      embedUrl: "https://player.vimeo.com/video/673509305?h=fb9b0fe659",
+      questions: [
+        {
+          question: "What does Todd say he wastes money on?",
+          options: [
+            "Books and clothes",
+            "Computers and electronics",
+            "Sports equipment"
+          ],
+          answer: 1,
+          explanation: "Todd says he spends a lot of money on computers and electronics."
+        },
+        {
+          question: "How does Abidemi try to save money?",
+          options: [
+            "She looks at prices and buys things on sale.",
+            "She never goes shopping.",
+            "She only buys expensive products."
+          ],
+          answer: 0,
+          explanation: "Abidemi checks prices and often buys things on sale."
+        },
+        {
+          question: "Does Abidemi usually use coupons?",
+          options: [
+            "Yes, every day.",
+            "No, but she would use them if she saw some.",
+            "She does not know what coupons are."
+          ],
+          answer: 1,
+          explanation: "She says she does not use coupons, but would use them if she saw some."
+        },
+        {
+          question: "What does Abidemi say she spends money on?",
+          options: [
+            "Travelling",
+            "Video games",
+            "Cars"
+          ],
+          answer: 0,
+          explanation: "Abidemi says that travelling is one thing she spends money on."
+        }
+      ]
+    },
+
+    {
+      id: "a2-where-is-everyone",
+      level: "A2",
+      title: "Where Is Everyone?",
+      time: "6 min",
+      sourceUrl: "https://elllo.org/english/grammar/A2-03-Present-Continuous-Hana-Daniel-Family.htm",
+      embedUrl: "https://player.vimeo.com/video/650238239?h=a65a0b1341",
+      questions: [
+        {
+          question: "What is John doing?",
+          options: [
+            "He is sleeping.",
+            "He is shopping for food.",
+            "He is playing football."
+          ],
+          answer: 1,
+          explanation: "John is shopping and getting food."
+        },
+        {
+          question: "Why is Emma studying?",
+          options: [
+            "She has an exam.",
+            "She has a new job.",
+            "She is preparing for a trip."
+          ],
+          answer: 0,
+          explanation: "Hana says Emma is studying because she has an exam."
+        },
+        {
+          question: "What is Alex doing?",
+          options: [
+            "He is cooking dinner.",
+            "He is watching TV.",
+            "He is preparing for the barbecue."
+          ],
+          answer: 2,
+          explanation: "Alex is preparing for the barbecue."
+        },
+        {
+          question: "Where is Daniel's sister?",
+          options: [
+            "At school, playing soccer.",
+            "At the shopping centre.",
+            "At home, sleeping."
+          ],
+          answer: 0,
+          explanation: "Daniel says his sister is at school playing soccer."
+        }
+      ]
+    }
+  ];
+
+  listeningActivities.push(...extraListeningActivitiesPart1);
+
+   
+  // ADDITIONAL LISTENING ACTIVITIES — PART 2A
+
+  const extraListeningActivitiesPart2 = [
+    {
+      id: "b1-job-duties",
+      level: "B1",
+      title: "Job Duties",
+      time: "8 min",
+      sourceUrl: "https://www.elllo.org/english/grammar/B1-02-Causative-Verbs.htm",
+      questions: [
+        {
+          question: "Where did Sarah teach for the State Department?",
+          options: ["Mexico", "Japan", "Canada"],
+          answer: 0,
+          explanation: "Sarah says she taught in Mexico."
+        },
+        {
+          question: "What kind of clothes could Sarah wear?",
+          options: [
+            "Anything, including jeans",
+            "Professional clothes, but not jeans",
+            "Only a formal suit"
+          ],
+          answer: 1,
+          explanation: "She could wear professional clothes, but jeans were not allowed."
+        },
+        {
+          question: "What did the government make Sarah do?",
+          options: [
+            "Complete a lot of paperwork",
+            "Teach only children",
+            "Move without her family"
+          ],
+          answer: 0,
+          explanation: "Sarah explains that the job required many forms and documents."
+        },
+        {
+          question: "Which job did Sarah like best?",
+          options: [
+            "The private language school",
+            "The State Department",
+            "The university"
+          ],
+          answer: 2,
+          explanation: "Sarah says the university job was her favourite."
+        }
+      ]
+    },
+
+    {
+      id: "b1-life-way-back",
+      level: "B1",
+      title: "Life Way Back When",
+      time: "8 min",
+      sourceUrl: "https://www.elllo.org/english/grammar/B1-03-Used-To.htm",
+      questions: [
+        {
+          question: "What did Todd use to do in his grandfather's truck?",
+          options: [
+            "Ride in the back",
+            "Drive the truck",
+            "Sleep in the front"
+          ],
+          answer: 0,
+          explanation: "Todd remembers riding in the back of his grandfather's pickup truck."
+        },
+        {
+          question: "How many children were in Rachel's family?",
+          options: ["Four", "Six", "Eight"],
+          answer: 1,
+          explanation: "Rachel says there were six children in her family."
+        },
+        {
+          question: "What did Todd's family use to do with their rubbish?",
+          options: [
+            "Take it to a recycling centre",
+            "Bury it in the garden",
+            "Burn it in barrels"
+          ],
+          answer: 2,
+          explanation: "Todd describes how his family used to burn rubbish in barrels."
+        },
+        {
+          question: "What did Rachel's family grow?",
+          options: [
+            "Apples, lemons, peaches and grapes",
+            "Only potatoes",
+            "Rice and corn"
+          ],
+          answer: 0,
+          explanation: "Rachel mentions several fruits growing in their garden."
+        }
+      ]
+    }
+  ];
+
+  listeningActivities.push(...extraListeningActivitiesPart2);
+
+
   const LISTENING_STORAGE_KEY = "morrow_listening_completed";
 
   let savedListeningProgress = [];
