@@ -991,7 +991,7 @@ const readingCompleted = new Set(savedReadingProgress);
   const percentage = total ? completed / total * 100 : 0;
 
   return `
-    <div class="card" style="padding:16px;min-width:0;display:flex;flex-direction:column;">
+    <div class="card" style="padding:16px;width:100%;min-width:0;box-sizing:border-box;">
       <div class="eyebrow" style="font-size:10px;">
         LEVEL ${level.level}
       </div>
