@@ -3100,6 +3100,257 @@ const isCompleted = listeningCompleted.has(activity.id);
   `;
    }
 
+   
+  function renderListeningActivityV2(id) {
+    const activity = listeningActivities.find(
+      item => item.id === id
+    );
+
+    if (!activity) {
+      view.innerHTML = listeningViewV2();
+      return;
+    }
+
+    const savedAnswers = savedListeningAnswers[activity.id] || [];
+    const isCompleted = listeningCompleted.has(activity.id);
+
+    view.innerHTML = `
+      <section class="animate-in">
+        <div class="eyebrow">LISTENING / ${activity.level}</div>
+        <h1>${activity.title}.</h1>
+        <p class="subtitle">
+          Listen carefully and answer the questions.
+        </p>
+
+        <div class="card" style="margin-top:24px;">
+          <div class="eyebrow">AUDIO</div>
+
+          ${activity.embedUrl ? `
+            <div style="position:relative;width:100%;aspect-ratio:16/9;margin-top:16px;">
+              <iframe
+                src="${activity.embedUrl}"
+                title="${activity.title}"
+                style="position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:12px;"
+                allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture"
+                allowfullscreen>
+              </iframe>
+            </div>
+          ` : `
+            <a href="${activity.sourceUrl}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary"
+              style="display:inline-flex;margin-top:16px;">
+              ♫ Open audio →
+            </a>
+          `}
+
+          <p class="card-description" style="margin-top:12px;font-size:12px;">
+            Listen to the audio before answering.
+          </p>
+        </div>
+
+        <form id="listening-quiz" data-listening-id="${activity.id}">
+          <div style="margin-top:28px;">
+            <div class="eyebrow">COMPREHENSION</div>
+            <h2>Check your understanding.</h2>
+          </div>
+
+          ${activity.questions.map((question, index) => `
+            <div class="card" style="margin-top:16px;">
+              <div class="eyebrow">
+                QUESTION ${index + 1} OF ${activity.questions.length}
+              </div>
+
+              <h3 style="margin-top:10px;">
+                ${question.question}
+              </h3>
+
+              <div style="display:grid;gap:10px;margin-top:18px;">
+                ${question.options.map((option, optionIndex) => {
+                  const selected = savedAnswers[index] === optionIndex;
+                  const correct = question.answer === optionIndex;
+
+                  let style = "";
+
+                  if (isCompleted && correct) {
+                    style = "border:2px solid #4caf82;background:rgba(76,175,130,.12);";
+                  } else if (isCompleted && selected && !correct) {
+                    style = "border:2px solid #e06b6b;background:rgba(224,107,107,.12);";
+                  }
+
+                  return `
+                    <label style="display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--border-color, #ddd);border-radius:12px;cursor:pointer;${style}">
+                      <input
+                        type="radio"
+                        name="question-${index}"
+                        value="${optionIndex}"
+                        ${selected ? "checked" : ""}
+                        ${isCompleted ? "disabled" : ""}
+                        required>
+                      <span>${option}</span>
+                      ${isCompleted && correct ? "<strong>✓</strong>" : ""}
+                      ${isCompleted && selected && !correct ? "<strong>✗</strong>" : ""}
+                    </label>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          `).join("")}
+
+          <button type="submit"
+            class="btn btn-primary"
+            style="margin-top:24px;width:100%;"
+            ${isCompleted ? "disabled" : ""}>
+            Check my answers →
+          </button>
+        </form>
+
+        <div id="listening-result" style="margin-top:20px;"></div>
+
+        <button type="button"
+          class="btn btn-secondary"
+          data-listening-back
+          style="margin-top:16px;">
+          ← Back to Listening
+        </button>
+      </section>
+    `;
+  }
+
+  // Listening activity navigation.
+  view.addEventListener("click", event => {
+    const startButton = event.target.closest("[data-listening-start]");
+    const backButton = event.target.closest("[data-listening-back]");
+
+    if (startButton) {
+      renderListeningActivityV2(
+        startButton.dataset.listeningStart
+      );
+    }
+
+    if (backButton) {
+      view.innerHTML = listeningViewV2();
+    }
+  });
+
+
+   
+  // LISTENING SCREEN — NEW VERSION
+
+  function listeningViewV2() {
+    const levels = ["A1", "A2", "B1", "B2"];
+
+    const totalCompleted = listeningActivities.filter(
+      activity => listeningCompleted.has(activity.id)
+    ).length;
+
+    const totalActivities = listeningActivities.length;
+
+    return `
+      <section class="animate-in">
+        <div class="eyebrow">PRACTICE CENTER / LISTENING</div>
+        <h1>Listening.</h1>
+        <p class="subtitle">
+          Improve your listening skills, one audio at a time.
+        </p>
+
+        <div class="card" style="margin-top:28px;">
+          <div class="eyebrow">YOUR LISTENING PROGRESS</div>
+          <h2 style="margin-top:8px;">Your development.</h2>
+
+          <div style="display:flex;justify-content:space-between;margin-top:16px;">
+            <span class="card-description">Completed activities</span>
+            <strong>${totalCompleted}/${totalActivities}</strong>
+          </div>
+
+          <div style="height:8px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:12px;">
+            <div style="height:100%;width:${totalActivities ? totalCompleted / totalActivities * 100 : 0}%;background:var(--accent, #4b8b68);border-radius:20px;"></div>
+          </div>
+
+          <p class="card-description" style="margin-top:10px;">
+            ${totalCompleted === totalActivities
+              ? "All activities completed! Excellent work."
+              : "Keep going — every activity counts."}
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px;">
+          ${levels.map(level => {
+            const activities = listeningActivities.filter(
+              activity => activity.level === level
+            );
+
+            const completed = activities.filter(
+              activity => listeningCompleted.has(activity.id)
+            ).length;
+
+            const percentage = activities.length
+              ? completed / activities.length * 100
+              : 0;
+
+            return `
+              <div class="card" style="padding:16px;min-width:0;">
+                <div class="eyebrow">LEVEL ${level}</div>
+                <h3 style="margin-top:8px;">${level}</h3>
+                <div style="font-size:22px;font-weight:700;margin-top:8px;">
+                  ${completed}/${activities.length}
+                </div>
+                <div style="height:7px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:10px;">
+                  <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);"></div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        ${levels.map(level => {
+          const activities = listeningActivities.filter(
+            activity => activity.level === level
+          );
+
+          if (!activities.length) return "";
+
+          return `
+            <div style="margin-top:32px;">
+              <div class="eyebrow">LEVEL ${level}</div>
+              <h2 style="margin-top:8px;">${level} Listening</h2>
+
+              <div style="display:grid;gap:14px;margin-top:16px;">
+                ${activities.map((activity, index) => `
+                  <div class="card">
+                    <div style="display:flex;justify-content:space-between;gap:10px;align-items:center;">
+                      <span class="eyebrow">ACTIVITY ${String(index + 1).padStart(2, "0")}</span>
+                      ${listeningCompleted.has(activity.id)
+                        ? '<span class="badge">Completed ✓</span>'
+                        : `<span class="badge">${level}</span>`}
+                    </div>
+
+                    <h3 style="margin-top:12px;">${activity.title}</h3>
+
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;">
+                      <span class="card-description">${activity.questions.length} questions · ${activity.time}</span>
+                      <button type="button"
+                        class="btn btn-primary"
+                        data-listening-start="${activity.id}">
+                        ${listeningCompleted.has(activity.id) ? "Review →" : "Start →"}
+                      </button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          `;
+        }).join("")}
+
+        <a href="#practice" class="btn btn-secondary" style="margin-top:24px;">
+          ← Back to Practice
+        </a>
+      </section>
+    `;
+  }
+
+
      // Listening activity answer checking.
   view.addEventListener("submit", event => {
     if (event.target.id !== "listening-quiz") return;
