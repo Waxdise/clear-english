@@ -958,38 +958,38 @@ const readingCompleted = new Set(savedReadingProgress);
     ];
 
     function renderProgress(level) {
-      const completed = level.activities.filter(
-        activity => readingCompleted.has(activity.id)
-      ).length;
+  const completed = level.activities.filter(
+    activity => readingCompleted.has(activity.id)
+  ).length;
 
-      const total = level.activities.length;
-      const percentage = total
-        ? completed / total * 100
-        : 0;
+  const total = level.activities.length;
+  const percentage = total ? completed / total * 100 : 0;
 
-      return `
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div>
-              <div class="eyebrow">LEVEL ${level.level}</div>
-              <h3 style="margin-top:8px;">${level.title}</h3>
-            </div>
-            <div style="font-size:25px;font-weight:700;">
-              ${completed}/${total}
-            </div>
-          </div>
+  return `
+    <div class="card" style="padding:16px;min-width:0;display:flex;flex-direction:column;">
+      <div class="eyebrow" style="font-size:10px;">
+        LEVEL ${level.level}
+      </div>
 
-          <div style="height:8px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:16px;">
-            <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);border-radius:20px;transition:width .3s;"></div>
-          </div>
+      <h3 style="font-size:16px;margin-top:6px;line-height:1.3;">
+        ${level.title}
+      </h3>
 
-          <p class="card-description" style="margin-top:10px;">
-            ${completed === total && total > 0
-              ? "Level completed! Excellent work."
-              : `Complete all ${total} activities to finish this level.`}
-          </p>
-        </div>
-      `;
+      <div style="font-size:22px;font-weight:700;margin-top:10px;">
+        ${completed}/${total}
+      </div>
+
+      <div style="height:7px;background:var(--border-color, #e5e7eb);border-radius:20px;overflow:hidden;margin-top:12px;">
+        <div style="height:100%;width:${percentage}%;background:var(--accent, #4b8b68);border-radius:20px;"></div>
+      </div>
+
+      <p class="card-description" style="font-size:12px;line-height:1.4;margin-top:10px;">
+        ${completed === total && total > 0
+          ? "Level completed!"
+          : `Complete all ${total} activities.`}
+      </p>
+    </div>
+  `;
     }
 
     function renderActivities(level, activities, title, description) {
@@ -1039,9 +1039,14 @@ const readingCompleted = new Set(savedReadingProgress);
           <div class="eyebrow">YOUR READING PROGRESS</div>
           <h2 style="margin-top:8px;">Your development.</h2>
 
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px;">
-            ${levels.map(level => renderProgress(level)).join("")}
-          </div>
+          <div style="
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  margin-top:18px;
+">
+  ${levels.map(level => renderProgress(level)).join("")}
+</div>
         </div>
 
         ${renderActivities(
